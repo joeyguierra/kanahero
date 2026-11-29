@@ -20,11 +20,12 @@ import s from "./time.module.css";
 
 // When each paper routine began (results.md → Time per day). Before these a
 // part is blank; from them on, a part with no time is untimed.
-const STARTS = { check: "2026-11-16", night: "2026-11-23" };
+const STARTS = { check: "2026-11-16", set: "2026-11-29", night: "2026-11-23" };
 
 const PART_LABEL: Record<Part, string> = {
   check: "CHECK",
   morning: "MORNING ITEMS",
+  set: "ORDERED SET",
   night: "NIGHT SHEET",
 };
 
@@ -66,6 +67,10 @@ function Chart({ days, opened, saved }: { days: DayTime[]; opened: string | null
           pre-check
         </span>
         <span>
+          <i className={s.swatch} style={{ background: "var(--set)" }} />
+          ordered set
+        </span>
+        <span>
           <i className={s.swatch} style={{ background: "var(--drill)" }} />
           app drill
         </span>
@@ -94,6 +99,7 @@ function Chart({ days, opened, saved }: { days: DayTime[]; opened: string | null
               ) : (
                 <i style={{ ...h(d.pre ?? 0), background: "var(--pre)" }} />
               )}
+              <i style={{ ...h(t(d.set)), background: "var(--set)" }} />
               <i style={{ ...h(d.drill ?? 0), background: "var(--drill)" }} />
               <i style={{ ...h(t(d.night)), background: "var(--night)" }} />
             </div>
@@ -118,7 +124,7 @@ const fieldsFor = (d: DayTime | undefined): Fields => {
     text: c?.kind === "timed" ? toMSS(c.ms) : "",
     none: c?.kind === "none",
   });
-  return { check: one(d?.check), morning: one(d?.morning), night: one(d?.night) };
+  return { check: one(d?.check), morning: one(d?.morning), set: one(d?.set), night: one(d?.night) };
 };
 
 function Sheet({
@@ -253,6 +259,7 @@ function Sheet({
             void write({
               check: { text: "", none: false },
               morning: { text: "", none: false },
+              set: { text: "", none: false },
               night: { text: "", none: false },
             })
           }
@@ -330,6 +337,16 @@ export default function TimePage() {
     );
   };
 
+  // a part with a column of its own: its minutes, a dash, or nothing; tap to enter
+  const paperCell = (d: DayTime, p: "set" | "night") => {
+    const c = d[p];
+    return (
+      <button type="button" className={s.cellBtn} data-testid={`${p}-${d.day}`} onClick={() => open(d.day)}>
+        {c.kind === "timed" ? fmt(c.tenths) : c.kind === "untimed" ? <Dash /> : " "}
+      </button>
+    );
+  };
+
   const part = (c: Cell) => (c.kind === "timed" ? fmt(c.tenths) : c.kind === "untimed" ? "—" : "none");
 
   return (
@@ -357,6 +374,7 @@ export default function TimePage() {
             {(
               [
                 ["PRE-CHECK", totals.pre, "var(--pre)"],
+                ["ORDERED SET", totals.set, "var(--set)"],
                 ["APP DRILL", totals.drill, "var(--drill)"],
                 ["NIGHT DRILL", totals.night, "var(--night)"],
               ] as const
@@ -387,6 +405,7 @@ export default function TimePage() {
             <tr className={s.mono}>
               <th>DAY</th>
               <th>PRE-CHECK</th>
+              <th>SET</th>
               <th>APP DRILL</th>
               <th>NIGHT</th>
               <th>TOTAL</th>
@@ -398,22 +417,14 @@ export default function TimePage() {
               <tr data-testid={`row-${d.day}`}>
                 <td>{dayLabel(d.day)}</td>
                 <td>{preCell(d)}</td>
+                <td>{paperCell(d, "set")}</td>
                 <td>{d.drill === null ? "" : fmt(d.drill)}</td>
-                <td>
-                  <button
-                    type="button"
-                    className={s.cellBtn}
-                    data-testid={`night-${d.day}`}
-                    onClick={() => open(d.day)}
-                  >
-                    {d.night.kind === "timed" ? fmt(d.night.tenths) : d.night.kind === "untimed" ? <Dash /> : " "}
-                  </button>
-                </td>
+                <td>{paperCell(d, "night")}</td>
                 <td>{fmt(d.total)}</td>
               </tr>
               {opened === d.day && d.pre !== null && (
                 <tr className={s.inset}>
-                  <td colSpan={5} className={s.mono} data-testid="inset">
+                  <td colSpan={6} className={s.mono} data-testid="inset">
                     CHECK {part(d.check)} · MORNING ITEMS {part(d.morning)} = {fmt(d.pre)}
                     <button type="button" onClick={() => open(d.day)}>
                       edit

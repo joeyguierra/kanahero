@@ -419,3 +419,139 @@ or delayed). Specify and build before then.
 
 **Falsifier to carry into the spec.** Bucket miss rate: above ~1 in 10 → more slots or shorter
 gaps; near zero for a month → fewer.
+
+## 2026-11-29 · The queue past 210 — rulings (workshop 11-27 → 11-29; nothing built)
+
+**Decision.** How the word queue continues after position 210. A research pass (rerun
+`research/01` with these rulings) and one data build follow; the 210 last until about 2026-12-20.
+1. **One stream, most-said first.** From 211 the 5/4/1 script pattern is dropped; order is
+   conversation frequency alone (CEJC rank). Any new pattern needs its own workshop and a problem
+   in the ledger to point at.
+2. **Pool: the whole N5 list, plus non-N5 words among the 500 most-said.** Every usable word on
+   the community N5 list gets in, however rare. A word not on that list gets in only if its CEJC
+   rank is ≤ 500. All admitted words are then sorted by rank, so rare N5 words (灰皿, 切手) come
+   last. The next batch is the N4 list plus a deeper cut; a word left out now arrives then.
+3. **Register tag.** A word carries the dictionary's own register label (casual, male, rough,
+   slang, honorific, humble), shown **on the prompt and on the answer reveal**. Words the dictionary
+   tags derogatory or vulgar stay out. No word is judged by hand. The tag also keeps prompts
+   unique (俺 / 僕 / わたし all mean "I"). UI: `backlog.md` 2026-11-29.
+4. **Positions 1–210 do not move.** Nothing already placed is pulled or reordered.
+5. **Out of the queue:** ordered-set words (next entry) · set phrases (reference table only;
+   baseline 26 / 32, `results.md` 2026-11-27) · the second of a same-sounding pair, until audio and
+   the pitch line exist (learner: a word's identity is never just its spelling; twins and their
+   kanji upgrades come in together with those features).
+6. **Upgrade marks** past 210 follow the same kanji-level rule as `SPEC-kanji-upgrade.md` §2.2.
+7. **No word is forced in because the learner missed it** ("Personal gap, concept fix"); the
+   baseline-nine clause of `research/01` §1.1 is not carried past 210.
+
+**Counts (2026-11-28, matched by reading against the CEJC table — close, not exact).**
+N5 entries not in the 210: 500 = about 420 usable words · 34 date and number words · 41 counters
+and affixes. Non-N5 content words by cut: ≤ 300 → 53 · **≤ 500 → 123 (80 on the N4 list)** ·
+≤ 800 → 263 · ≤ 1,000 → 382. Share of all corpus tokens covered by the most-said lemmas:
+300 → 82.6% · 500 → 86.2% · 1,000 → 89.9% · 2,000 → 93.1%.
+
+**Why 500.** The return flattens there: doubling to 1,000 adds under 4 points of coverage.
+Learner, 2026-11-28: July 2027 and N5 are guidelines, not limits — the goal is the language as
+used, culture and context included. So: the **order** serves the language (most-said first), the
+JLPT list only marks where the current **batch** ends, and July is a checkpoint to measure at.
+
+**Open (not ruled).**
+- *Ruled 2026-11-29:* an N5 compound with no rank in the short-unit table (図書館, 郵便局,
+  お母さん; 58 in the draft) takes **the rank of its rarest part**; no rankable part → the rare tail.
+- *Ruled 2026-11-29:* **the form rule is unchanged past 210** — asked in kanji if all its kanji are
+  N5 (old Level 4) kanji, otherwise in kana, with an upgrade mark if its kanji are in the N4 range.
+- Candidate list, draft: `research/10-queue-past-210-draft.md` (about 512 words; not data yet).
+  Its counts are the current ones: 345 ranked N5 + 58 unranked N5 + 109 non-N5 = 512. The
+  "about 420 usable" above is the 11-28 estimate, from before the draft was built; the two were
+  not reconciled line by line.
+- *Ruled 2026-11-29:* the 14 flagged entries among the non-N5 words are **dropped** (pieces of
+  longer expressions, duplicates of N5 お- words, two blunt words, the connector で). The
+  expressions the pieces belong to go to the phrases table, `docs/phrases.md`. About 109 non-N5
+  words remain; about 512 candidates in all.
+- *Ruled 2026-11-29:* **JMdict** is the one dictionary for register tags, checked meanings and the
+  usually-written-in-kana flag (share-alike licence: credit line in Credits, like the stroke data).
+- Data shape: level and rank as fields, order computed, so a queue is a filter plus a sort
+  (`backlog.md`, word-data audit, moved up to 2026-12-04).
+- **A second, real learner (N3 studying for N1).** "Personal gap, concept fix" names the creator
+  as the only source of gaps; a real second user needs an amendment there, with that user named as
+  the case. Their queue is separate work (placement, kanji from the start, a written-language
+  frequency list) and starts with a baseline, as the creator's did. Not decided.
+
+**Reverses if.** Next-day first checks of the non-N5 words fall clearly below N5-list words met in
+the same weeks (the cut is pulling in words too hard for this stage).
+
+## 2026-11-29 · Ordered sets — their own exercise, paper trial first
+
+**Decision.** Counting and calendar series leave the word queue and get their own exercise,
+before the drill. Concept: **open vocabulary goes in the queue; a closed series with a fixed order
+you could recite gets its own exercise.**
+- **A set stays until the whole set is right, then the next one starts** (not "one week").
+  Right = the whole set right on three separate days, the drill's "known" test (ruled below).
+- **A finished set comes back** later as one run of the whole set. Gaps not chosen (proposed: the
+  ladder 3 · 7 · 14 · 30); whether a miss brings back the set or the member is for the trial to show.
+- **Its own timer, no time cap.** Timed every time, own column in `results.md` → Time per day.
+  *Built 2026-11-29:* `/time` has its own slot for it (part `set`, entry field `ORDERED SET`,
+  column `SET`; `BRIEF-study-time-dashboard.md`, amendment of the same date).
+- **Paper first, starting week 3 with days of the week.** In the app later, possibly in its own
+  format (e.g. write the whole series in order) instead of one prompt at a time; to be designed
+  from the trial. Learner's target: in the app by the end of week 4 (Fri 2026-12-11). Agent's
+  flag: week 4 is full; a spec by then and a build in week 5 is more realistic.
+- **The drill:** no more ordered-set words enter it. Words already shown stay and may repeat in
+  their set. The seven still unseen in the 210 (万 百 七 九 千 一人 二人) **run as placed**.
+- This also settles the counters question that was due by week 4: counters are sets.
+
+**The sets (order after weekdays mostly follows Minna).**
+1 days of the week · 2 numbers 0–10 · 3 bigger numbers (tens, hundreds, thousands, 万; さんびゃく
+ろっぴゃく はっぴゃく さんぜん はっせん) · 4 money (prices in 円; set 3 applied) · 5 clock hours
+(+ 半 午前 午後) · 6 clock minutes (ふん / ぷん) · 7 months · 8 days of the month (irregular core
+first: 1–10, 14, 20, 24) · 9 relative time (おととい…あさって; 先 / 今 / 来 for week, month, year;
+毎～; the four seasons) · 10 years, age, durations · 11 native counting ひとつ–とお · 12 people ·
+13 counters by sound family (no change: 枚 台 番 · h→p/b: 本 杯 匹 · k: 個 回 階 · s: 冊 歳).
+Each set includes its question word (何曜日, いくら, 何人).
+**Left out:** grids with no order to recite (これ / それ / あれ, position words, family terms).
+**Relative time moves to the sets** (learner, 2026-11-29): about 20 common words (来週, 去年, 毎朝…)
+leave the frequency queue.
+
+**Why.** A frequency queue scatters a series weeks apart; the content of a series is telling its
+members apart, and the learner's misses are already mostly family mix-ups (`HANDOFF-week2.md`).
+Evidence is **mixed and not specific**: learning similar new words together hurt in six studies and
+helped in four (`research/01` §1.3); mixing look-alikes helps once they are introduced
+(`research/08` finding 4). ~~No finding on ordered sets is in the repo: a research pass is owed
+before any app spec.~~ **Research pass done 2026-11-29: `research/11-ordered-sets.md`.** It found
+no study on the question as posed; the core of this decision holds on the nearest evidence. Its
+proposals are **not ruled**: single weekdays asked out of order in the two-week cold test ·
+months folded into numbers · relative time is a grid, which conflicts with "Left out" above ·
+error type logged per line from practice 2 · sets 2–6 and 10 practised as rule plus exceptions.
+
+**Trial (week 3).** No separate baseline: **the first practice attempt is the baseline** (learner,
+2026-11-29), written from the cue before any answer is seen, then scored, then corrected · day's
+order: pre-drill check → set practice → drill, each timed separately · logged in `results.md`.
+**Falsified by:** a cold test of the set two weeks after it is finished under ~80%, or the daily
+set time climbing while its scores stay flat.
+
+**Trial rulings (learner, 2026-11-29).**
+- **Done = the whole set right on three separate days.** (Confirms the reading above.)
+- **Weekdays are written in kanji** (月曜日 … 日曜日), although 曜 is above the N5 kanji list. The
+  kana must appear somewhere; where is open (agent's proposal: the learner writes the reading under
+  each kanji word, so the prompt does not hand it over — `results.md` probe 2026-11-16).
+- **Format to test first: write all seven in order**, from one cue.
+
+**Trial rulings 2 (learner, 2026-11-29, after practice 1 and `research/11-ordered-sets.md`).**
+- **Three tries, the last two out of order.** Try 1: the whole set in order from one cue, repeated
+  daily until every line is right. Tries 2 and 3: the same lines, cues in a new random order each
+  time (the agent shuffles the English cues; the learner writes kanji with the reading underneath).
+  One try a day. **Done = try 1, 2 and 3 right on three separate days.** This amends "Format to
+  test first: write all seven in order".
+- **A miss on try 2 or 3 goes back to try 1** (in order), and the count starts again.
+- **Tripwire (agent's, accepted with fallback 1).** If that bounce (in order ✓ → out of order ✗)
+  happens twice on one set, a miss out of order stays out of order from then on. Reason: a miss
+  out of order shows weak access to single members; the in-order run re-tests what just passed.
+- **Kept as they were:** a miss never drops the lines that were right (whole set each time;
+  `research/11` finding 4) · the reading direction (kanji shown → which day) stays in the cold test
+  two weeks after the set is done, with single members out of order.
+- **Logged per line from practice 2:** right · swapped (whose part) · blank · form error.
+- **Why.** `research/11` finding 2: a recited series is reached from its start, so in-order writing
+  does not show a single member can be produced. In order first, then mixed: `research/08`
+  finding 5, by analogy. No study tests this on a series — grade C.
+- **Falsified by.** The tripwire firing (the fallback costs days without fixing access) · the
+  two-week cold test under ~80% · set time climbing while scores stay flat (baseline 3:33).

@@ -11,6 +11,16 @@ footer (§5). This replaces "not linked from Today or any app screen". The menu 
 only and **has to be redesigned before kanahero is public** (`backlog.md` 2026-11-24, "Menu and
 internal pages before public").
 
+**Amended 2026-11-29** (learner: "add a time slot for ordered set practices"): a fourth stored
+part, **`set`**, for the ordered-set practice (`decisions.md` 2026-11-29). It sits between the
+check and the drill, is **not** folded into the pre-check bar, and has its own entry field
+(`ORDERED SET`), table column (`SET`), bar segment (`--bone`) and total. It is owed like the
+check: blank before 2026-11-29, a dash from then on when a drill day has no set time, `NONE` when
+there was no set that day. Where §2, §4 and §5 say "three parts" or list `check | morning |
+night`, read four. `TimeRow.part` is now `"check" | "morning" | "set" | "night"`; no DB change,
+old rows parse unchanged. This is the paper trial's time only; the in-app exercise and its own
+timer are still `backlog.md` 2026-11-29.
+
 **Scope (learner, 2026-11-24): an internal dashboard, local only, for the creator only.** It is
 outside v7. It is not v7.1 or any v7 point release, and it supersedes **no** decision about the
 Joker or the look of the app itself. Its Joker and its v6 look are this page's alone (§5, §6).

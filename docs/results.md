@@ -246,25 +246,28 @@ a doctrine test, the conflict gets surfaced, not ignored.
 <!-- added 2026-11-24 at the learner's request. All times m:ss (learner, 2026-11-26: no decimal minutes). Drill = ledger sessions summed.
      Check = pre-drill check. Morning = the nightly point's morning items. Split A = same-day
      arm-A check. Night = nightly sheet (A–D + any sealed check). — = not timed. -->
-| Day | Date | Check | Morning | Drill | Split A | Night | **Total (measured)** |
-|---|---|---|---|---|---|---|---|
-| 1 | 11-15 | — | — | 9:38 | — | — | **9:38** |
-| 2 | 11-16 | — | — | 18:28 | — | — | **18:28** |
-| 3 | 11-17 | — | — | 15:08 | — | — | **15:08** |
-| 4 | 11-18 | — | — | 14:49 | — | — | **14:49** |
-| 5 | 11-19 | — | — | 17:17 | — | — | **17:17** |
-| 6 | 11-20 | — | — | 16:29 | — | — | **16:29** |
-| 7 | 11-21 | missed | | | | | **0:00** |
-| 8 | 11-22 | 11:11 | — | 8:47 | — | — | **19:58** |
-| 9 | 11-23 | 8:55 | — | 10:24 | — | — (clock ~22:15 → after ~22:50, not timed) | **19:19** |
-| 10 | 11-24 | 8:00 | 5:34 | 11:05 | — | 17:06 | **41:45** |
-| 11 | 11-25 | 13:13 (check + morning combined; not split) | ↑ | 12:52 | ~0:05 (learner est. 3–6 s; not in total) | 16:26 | **42:31** |
-| 12 | 11-26 | 8:17 | 3:28 | 7:06 | 0:30 | 16:27 | **35:48** |
-| 13 | 11-27 | 9:37 | 3:26 | 8:18 | — (split ended) | 15:00 | **36:21** |
-| — | 11-28 | rest | | | | | |
+| Day | Date | Check | Morning | Drill | Split A | Night | Set | **Total (measured)** |
+|---|---|---|---|---|---|---|---|---|
+| 1 | 11-15 | — | — | 9:38 | — | — | | **9:38** |
+| 2 | 11-16 | — | — | 18:28 | — | — | | **18:28** |
+| 3 | 11-17 | — | — | 15:08 | — | — | | **15:08** |
+| 4 | 11-18 | — | — | 14:49 | — | — | | **14:49** |
+| 5 | 11-19 | — | — | 17:17 | — | — | | **17:17** |
+| 6 | 11-20 | — | — | 16:29 | — | — | | **16:29** |
+| 7 | 11-21 | missed | | | | | | **0:00** |
+| 8 | 11-22 | 11:11 | — | 8:47 | — | — | | **19:58** |
+| 9 | 11-23 | 8:55 | — | 10:24 | — | — (clock ~22:15 → after ~22:50, not timed) | | **19:19** |
+| 10 | 11-24 | 8:00 | 5:34 | 11:05 | — | 17:06 | | **41:45** |
+| 11 | 11-25 | 13:13 (check + morning combined; not split) | ↑ | 12:52 | ~0:05 (learner est. 3–6 s; not in total) | 16:26 | | **42:31** |
+| 12 | 11-26 | 8:17 | 3:28 | 7:06 | 0:30 | 16:27 | | **35:48** |
+| 13 | 11-27 | 9:37 | 3:26 | 8:18 | — (split ended) | 15:00 | | **36:21** |
+| — | 11-28 | rest | | | | | | |
+| 14 | 11-29 | 13:36 | none (rest night) | | — | | 3:33 (set 1, practice 1) | **17:09** (so far) |
 
 - Checks before day 8 were untimed; the grammar/listening baseline (day 9) is a one-off and not in
   the table. From night 2 on, time the night sheet and the split A check.
+- Set = ordered-set practice (from 2026-11-29, day 14), between the check and the drill. It has
+  its own slot on `/time` from 2026-11-29 (`ORDERED SET` in the entry sheet, `SET` column).
 
 ## Probes
 - **2026-11-16 (day 2, after drilling) — receptive probe, cold, all 30 words**
@@ -520,6 +523,34 @@ a doctrine test, the conflict gets surfaced, not ignored.
   - No rule, no night-sheet slot and no retest date attached (learner, 2026-11-27: "matters a
     little"; reference table only).
 
+- **2026-11-29 (day 14, before drilling) — pre-drill check, 40 words, paper (photo)**
+  - **Time: 13:36 for 40 words (≈ 20 s / word).** No morning items (11-28 rest, no night sheet).
+    Second 40-word check; both over the ~10 min line (d8 11:11).
+  - Built from check history without a fresh ledger export (no drill since day 13); spellings
+    checked against the word data. 53 due → cap 40: 高い, then overdue from 11-28, then the oldest
+    of the 11-29 batch. Slid to 11-30: 三 · 先 もつ しる · 先生 日 今日 ゼロ こちら ところ つくる じぶん まだ.
+  - **Part 1 — first check of the day-13 new word, 2-day gap (rest day): 1 / 1.** 高い たかい
+    expensive ✓. Rest-day test, week 1 of 4: n = 1 (d8, unplanned gap: 1 / 4).
+  - **Part 2 — missed on 11-27: 2 / 4.** 八 はち eight ✓ · あまり not very ✓ (first ✓ after 3 blanks) ·
+    **✗ よく blank** (often / well — second blank) · **✗ とる blank** (to take — third blank: d8, d13, d14).
+  - **Part 3 — ✓ on 11-27, due 11-28, checked a day late: 9 / 9.** 出す だす to take out · 六 ろく ·
+    上 うえ up (first reading crossed out, rewritten) · 多い おおい · ぜんぶ · また · あそこ · カレー · だれ.
+  - **Part 4 — ✓✓, 3-day gap + 1: 6 / 6.** 飲む のむ · 聞く きく to listen · 四 よん · クラス · ゆうめい ·
+    だいじょうぶ.
+  - **Part 5 — 7-day gap: 19 / 20.** ✓ する パン つける いい ある ("have / to exist (things)") ·
+    バス これ ゆうべ ちょっと ホテル いる のる わかる · 二 に · それ なる ほんとう · 十 じゅう.
+    **✗ もう → "also"** (already; "also" is the particle も, night 3's point — a new family mix-up) ·
+    行く "to go" ✓ **[slip]** — reading not written; learner confirmed いく in chat ("just forgot to
+    write the kana"). Scheduled as ✓.
+  - **Total 37 / 40** (1 slip).
+  - Next checks: **11-30:** わたし テレビ どう くらい この 外 来る やる ちがう 多分 ここ カメラ その そこ 電気
+    できる (16) + 中 ページ もの 時間 つかう + 三 先 もつ しる 先生 日 今日 ゼロ こちら ところ つくる じぶん まだ
+    (slid) + よく とる もう (✗) + 高い 八 あまり (first ✓ / ✓ after ✗) = 40 before day-14 new words
+    → over the cap again. 12-02 → 出す 六 上 多い ぜんぶ また あそこ カレー だれ + 前 話 みんな パーティー
+    おいしい 五. 12-03 → 入れる けっこう 書く 入る つとめる 後 どこ. 12-04 → おととい 買う あの 言う 出る.
+    12-06 → 飲む 聞く 四 クラス ゆうめい だいじょうぶ. 12-11 → 何 見る 人 一 今 食べる 新しい.
+    12-13 → the 19 Part-5 ✓ words, 行く included (14-day gap).
+
 ## Experiments
 - **Split: same-day reading check, from 2026-11-17** (`decisions.md`, same date)
   - Each day's new kanji words split in pairs (matched by type), one of each pair to A, one to B.
@@ -691,6 +722,26 @@ a doctrine test, the conflict gets surfaced, not ignored.
   - **Pattern (n small):** drop-る stem right on **i + る** (いる, できる, 見る) but り added on
     **e + る** (つける, 入れる) in the night ladder — both right in morning items. Watch whether e + る
     holds in E/D from 11-29. "wasn't" → ませんでした now ✓.
+
+## Ordered sets (paper trial, `decisions.md` 2026-11-29)
+<!-- One cue, write the whole set in order: kanji + reading in kana. A line is right only when both
+     are right; the set is right for the day only when every line is. Done = right on 3 separate days. -->
+- **Set 1 · days of the week — practice 1 = baseline — 2026-11-29 (day 14), after the check, before
+  the drill. Time 3:33.** Cue: the seven days Monday → Sunday, then "what day of the week?"; kanji
+  with the reading underneath (agent's default, not yet ruled). Learner wrote English labels, kana
+  first, kanji second. Paper, photo, model-scored; corrected after scoring.
+  - **Lines right (kanji + reading): 0 / 8.** Kanji 0 / 8 · reading 0 / 8.
+  - Mon → **どよび** (target 月曜日 げつようび; ど is Saturday's) · Tue → **すよび** (火曜日 かようび; す(い)
+    is Wednesday's; two attempts crossed out first) · Wed → **げつよび** (水曜日 すいようび; げつ is
+    Monday's) · Thu → **もくよび** (木曜日 もくようび) · Fri → **きんよび**, kanji **火日** (金曜日
+    きんようび; 火 is Tuesday's, 曜 missing) · Sat blank (土曜日 どようび) · Sun blank (日曜日 にちようび) ·
+    何曜日 なんようび not attempted.
+  - **Day part in the right place: 2 / 7** (もく, きん). Three more day parts known but on the wrong
+    day (ど, す, げつ): the sounds are partly there, the order is not. か and にち never appeared.
+  - **ようび written よび on all 5 attempts** — long vowel dropped, the same gap as ゆうめい → ゆめい
+    (baseline; night 3 morning item). Consistent, so scored ✗, not a slip.
+  - Kanji: one attempt in eight lines (火日). 日 is a drill word; 曜 and the six day kanji have never
+    been drilled.
 
 ## Week 1 review — 2026-11-15 → 11-22
 - **Drill:** 7 of 8 days · 100.6 min · 63 words introduced · 254 attempts, 193 ✓ (76%).

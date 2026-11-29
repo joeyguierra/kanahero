@@ -265,6 +265,14 @@ decides whether the other 30 kanji forms are marked.
 ## 8. Post-build audit
 (fill in after the phone test)
 
+- **2026-11-29 (day 14), learner, on the phone:** the new build is live; Today shows the 40-card
+  pile in four rows. Phone model and browser not recorded.
+- **Agent re-check, 2026-11-29:** `e2e-schedule` 39 / 39 and `verify-strokes` 262 / 262 re-run
+  from the repo; code read against §2. Browser tests and build not re-run by the agent.
+- **Still open:** one real upgrade written on the phone. From the day logs (not the ledger) 乗る
+  and 分かる are eligible from 11-29, but about 40 young reviews are due that day (two days of
+  returns after the rest day), so the first upgrades are expected on 11-30.
+
 **Builder's notes, 2026-11-28 (before the phone test).** Gates run: `npm run strokes` (38 files
 added, 262 / 262 OK), `npm run lint`, `npm run build`, `npm run e2e` (schedule 39 cases, time,
 loop steps 1–9, offline) all pass. Where the spec left a choice, this is what was built:

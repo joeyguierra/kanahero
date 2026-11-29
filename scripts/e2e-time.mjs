@@ -97,13 +97,14 @@ rule("a null row clears the part back to untimed", () => {
   const r = agg([session("2026-03-02", 10), time("2026-03-02", "check", 9 * MIN, 1), time("2026-03-02", "check", null, 2)]);
   assert.equal(day(r, "2026-03-02").check.kind, "untimed");
   assert.equal(r.totals.pre, null);
-  assert.equal(r.totals.untimed, 2); // check, and that night's sheet
+  assert.equal(r.totals.untimed, 3); // check, the set, and that night's sheet
 });
 
 rule("none is not untimed: it did not happen, and is not counted", () => {
   const r = agg([
     session("2026-03-02", 10),
     time("2026-03-02", "check", null, 1, { none: true }),
+    time("2026-03-02", "set", null, 1, { none: true }),
     time("2026-03-02", "night", null, 1, { none: true }),
   ]);
   assert.equal(day(r, "2026-03-02").check.kind, "none");
@@ -139,6 +140,30 @@ rule("check timed, morning untimed: the bar is the measured part, marked partly 
   assert.equal(d.morning.kind, "untimed");
 });
 
+rule("the ordered set is its own part: stored apart, summed apart, in the total", () => {
+  const r = agg([session("2026-03-02", 10), time("2026-03-02", "check", 8 * MIN), time("2026-03-02", "set", T.parseMSS("3:33"))]);
+  const d = day(r, "2026-03-02");
+  assert.equal(T.fmt(d.set.tenths), "3.6");
+  assert.equal(d.pre, 80); // not in the pre-check bar
+  assert.equal(T.fmt(d.total), "21.6");
+  assert.equal(T.fmt(r.totals.set), "3.6");
+});
+
+rule("the set is owed like the check: blank before it began, untimed after, none when said", () => {
+  const r = agg([
+    session("2026-03-01", 10),
+    session("2026-03-02", 10),
+    session("2026-03-03", 10), time("2026-03-03", "set", null, 1, { none: true }),
+  ], { check: "2026-03-09", set: "2026-03-02", night: "2026-03-09" });
+  assert.equal(day(r, "2026-03-01").set.kind, "blank");
+  assert.equal(day(r, "2026-03-02").set.kind, "untimed");
+  assert.equal(day(r, "2026-03-03").set.kind, "none");
+  assert.equal(r.totals.set, null);
+  assert.equal(r.totals.untimed, 1);
+  const before = agg([time(TODAY, "check", 8 * MIN)]);
+  assert.equal(day(before, TODAY).set.kind, "blank"); // today, drill not run yet
+});
+
 rule("no sheet the night before: no morning items, nothing owed", () => {
   const r = agg([session("2026-03-02", 10), session("2026-03-04", 10), time("2026-03-04", "check", 8 * MIN)]);
   assert.equal(day(r, "2026-03-04").morning.kind, "blank");
@@ -146,7 +171,7 @@ rule("no sheet the night before: no morning items, nothing owed", () => {
 });
 
 rule("before a routine began the part is blank, not untimed", () => {
-  const r = agg([session("2026-03-01", 10), session("2026-03-02", 10), session("2026-03-03", 10)], { check: "2026-03-02", night: "2026-03-03" });
+  const r = agg([session("2026-03-01", 10), session("2026-03-02", 10), session("2026-03-03", 10)], { check: "2026-03-02", set: "2026-03-09", night: "2026-03-03" });
   assert.equal(day(r, "2026-03-01").check.kind, "blank");
   assert.equal(day(r, "2026-03-02").check.kind, "untimed");
   assert.equal(day(r, "2026-03-02").night.kind, "blank");
@@ -169,7 +194,7 @@ rule("totals: measured parts only, with the untimed count beside them", () => {
     session("2026-03-01", 9.6),
     session("2026-03-02", 18.5),
     session("2026-03-03", 8.8), time("2026-03-03", "check", T.parseMSS("11:12")),
-  ], { check: "2026-03-02", night: "2026-03-09" });
+  ], { check: "2026-03-02", set: "2026-03-09", night: "2026-03-09" });
   assert.equal(T.fmt(r.totals.total), "48.1");
   assert.equal(T.fmt(r.totals.pre), "11.2");
   assert.equal(r.totals.night, null); // nothing measured is a dash, not 0.0
@@ -239,7 +264,17 @@ await page.click("[data-testid=save]");
 await page.waitForSelector("[data-testid=sheet]", { state: "detached" });
 await page.waitForFunction((d) => document.querySelector(`[data-testid=pre-${d}]`)?.textContent.includes("11.2"), today);
 assert.equal(await page.locator("[data-testid=total]").innerText(), "30.4");
-assert.match(await page.locator(`[data-testid=row-${today}]`).innerText(), /11\.2\s+8\.8\s+20\.0/);
+assert.match(await page.locator(`[data-testid=row-${today}]`).innerText(), /11\.2\s+—\s+8\.8\s+20\.0/);
+
+// the ordered set has its own field, its own column and its own total
+await page.click(`[data-testid=set-${today}]`);
+await page.locator("[data-testid=in-set]").pressSequentially("333");
+assert.equal(await page.inputValue("[data-testid=in-set]"), "3:33");
+await page.click("[data-testid=save]");
+await page.waitForSelector("[data-testid=sheet]", { state: "detached" });
+await page.waitForFunction((d) => document.querySelector(`[data-testid=set-${d}]`)?.textContent.includes("3.6"), today);
+assert.equal(await page.locator("[data-testid=total]").innerText(), "34.0");
+assert.match(await page.locator(`[data-testid=row-${today}]`).innerText(), /11\.2\s+3\.6\s+8\.8\s+23\.6/);
 
 // the pre-check opens into its two stored parts
 await page.click(`[data-testid=pre-${today}]`);
@@ -247,7 +282,7 @@ assert.match(await page.locator("[data-testid=inset]").innerText(), /CHECK 11\.2
 
 // the row is in the ledger, and in the file the export button makes
 const rows = await ledger(page);
-const row = rows.find((r) => r.type === "time");
+const row = rows.find((r) => r.type === "time" && r.part === "check");
 assert.deepEqual({ ...row, ts: 0 }, { type: "time", day: today, part: "check", ms: 672000, ts: 0, how: "manual" });
 const [download] = await Promise.all([page.waitForEvent("download"), page.click("text=export ledger")]);
 const file = JSON.parse(await readFile(await download.path(), "utf8"));
@@ -261,7 +296,9 @@ await page.waitForFunction((d) => document.querySelector(`[data-testid=pre-${d}]
 await page.click(`[data-testid=night-${today}]`);
 await page.click("text=clear");
 await page.waitForFunction((d) => document.querySelector(`[data-testid=pre-${d}]`)?.textContent.includes("—"), today);
-assert.equal((await ledger(page)).filter((r) => r.type === "time").length, 3);
+// check, set, the correction, then clear's two rows (check and set back to untimed)
+assert.equal((await ledger(page)).filter((r) => r.type === "time").length, 5);
+assert.equal(await page.locator(`[data-testid=set-${today}]`).innerText(), "—");
 
 // Today's menu is the way in, and the page links back; both work with the
 // network off, from the precache

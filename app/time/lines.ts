@@ -13,7 +13,7 @@ export const LINES: Record<JokerState, readonly string[]> = {
     "No dash is a zero. A dash is a question. ほらね.",
     "Bars only grow from a stopwatch. I never guess. とうぜん.",
     "Measured means measured. The rest stays a dash. しょうじきに.",
-    "Three colors, three parts: check, drill, night sheet.",
+    "Four colors, four parts: check, set, drill, night sheet.",
     "Tap any dash to time it. どうぞ.",
     "The total says how many parts are untimed. Read both.",
   ],

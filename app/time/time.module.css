@@ -4,6 +4,7 @@
 .page {
   --pre: var(--blueprint);
   --pre2: #8cc8ff; /* morning items, when the pre-check is opened */
+  --set: var(--bone); /* ordered-set practice, between the pre-check and the drill */
   --drill: var(--live);
   --night: var(--caution);
   --hatch: repeating-linear-gradient(45deg, var(--carbon) 0 2px, transparent 2px 5px);

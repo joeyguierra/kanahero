@@ -310,7 +310,7 @@ first: count the drill days with 0 to 2 new words. If there are none, drop this.
 **Falsified by:** next-day first check of words introduced on extra-slot days clearly below words
 introduced on ordinary days; or a 43-word session passing 20 minutes.
 
-## 2026-11-28 · Audit the word data and its related files — end of week 4 (Fri 2026-12-11)
+## 2026-11-28 · Audit the word data and its related files — end of week 3 (Fri 2026-12-04)
 
 **Asked for (learner, 2026-11-28):** revisit `public/words/n5.json` and the files around it for
 refactoring or simplification, once the kanji upgrade has shipped.
@@ -324,3 +324,33 @@ words will not fit; and the queue past 210 is coming. Session rows now carry `up
 **To look at:** one source file or two · whether derived words should be data · what the item id
 is · the fields nothing reads (`source`, `note`, `pos`) · how `fresh` / `up` are counted.
 Nothing changes before the audit; it produces a spec or a "leave as is".
+
+**Moved up 2026-11-29 (learner):** from the end of week 4 to the end of week 3, so the queue past
+210 is built once, in the audited shape (`decisions.md` 2026-11-29; the 210 last to about 12-20).
+
+## 2026-11-29 · Ordered sets in the app
+
+**Asked for:** the ordered-set exercise (`decisions.md` 2026-11-29) inside the app, shown before
+the drill, with its own timer and possibly its own format. Learner's target: end of week 4
+(Fri 2026-12-11).
+
+**Already there:** nothing in v7. The retired `public/sets/calendar-kanji.json` (21 words) is on
+disk, unread. The old-word bucket is also planned to run before the drill on the same button.
+
+**Before a spec:** one to two weeks of the paper trial (format, time, what a miss does) · the
+~~research pass on learning ordered series~~ (done 2026-11-29: `research/11-ordered-sets.md`;
+its proposals still need rulings) · a design handoff · how it shares the pre-drill slot
+with the old-word bucket · ~~where its time shows on `/time`~~ (built 2026-11-29: its own part,
+`set`, with its own field, column and bar; `BRIEF-study-time-dashboard.md`).
+
+## 2026-11-29 · Register tag on the prompt and the answer
+
+**Asked for:** a word's register (casual, male, rough, slang, honorific, humble) shown when it is
+prompted and on the answer reveal (`decisions.md` 2026-11-29, queue past 210, ruling 3).
+
+**Already there:** nothing; `Word` has no such field. The data can carry the tag before any screen
+shows it.
+
+**Before building:** the tag vocabulary and its source (JMdict labels proposed) · where it sits on
+S2 and S4 (design) · it edits `Loop.tsx`, so after the kanji upgrade is confirmed on the phone.
+Needed by the time the first tagged word is dealt (after position 210, about 2026-12-20).

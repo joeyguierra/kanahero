@@ -1,5 +1,6 @@
 // Study time per day, from ledger rows (BRIEF-study-time-dashboard §4). Pure:
-// rows in, numbers out. Three paper parts are typed in (check, morning, night);
+// rows in, numbers out. Four paper parts are typed in (check, morning, set,
+// night; set = ordered-set practice, decisions.md 2026-11-29);
 // the drill is read from the sessions the app already wrote.
 //
 // Everything is counted in tenths of a minute, the unit results.md prints, and
@@ -10,8 +11,9 @@
 
 import { addDays } from "./schedule";
 
-export type Part = "check" | "morning" | "night";
-export const PARTS: readonly Part[] = ["check", "morning", "night"];
+export type Part = "check" | "morning" | "set" | "night";
+/** in the order of the day; the drill runs between set and night */
+export const PARTS: readonly Part[] = ["check", "morning", "set", "night"];
 
 /** Loose on purpose: old rows, and rows this file does not read, pass through. */
 export interface Row {
@@ -38,6 +40,8 @@ export interface DayTime {
   day: string;
   check: Cell;
   morning: Cell;
+  /** ordered-set practice, between the check and the drill; its own bar */
+  set: Cell;
   night: Cell;
   /** check + morning, the bar the screen draws; null = nothing measured */
   pre: number | null;
@@ -51,6 +55,7 @@ export interface DayTime {
 
 export interface Totals {
   pre: number | null;
+  set: number | null;
   drill: number | null;
   night: number | null;
   total: number;
@@ -61,7 +66,7 @@ export interface Options {
   /** the phone's day; its unfinished parts are "not yet", not untimed */
   today: string;
   /** first day each paper routine ran; before it the part is blank, not untimed */
-  starts?: { check?: string; night?: string };
+  starts?: { check?: string; set?: string; night?: string };
 }
 
 export const toTenths = (ms: number): number => Math.round(ms / 6000);
@@ -91,7 +96,7 @@ export function toMSS(ms: number): string {
 }
 
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
-const isPart = (p: unknown): p is Part => p === "check" || p === "morning" || p === "night";
+const isPart = (p: unknown): p is Part => (PARTS as readonly unknown[]).includes(p);
 
 export function aggregate(rows: readonly Row[], { today, starts = {} }: Options): { days: DayTime[]; totals: Totals } {
   const drillMs = new Map<string, number>();
@@ -123,8 +128,9 @@ export function aggregate(rows: readonly Row[], { today, starts = {} }: Options)
       // tonight's sheet has not happened yet
       return day === today || day < (starts.night ?? "") ? { kind: "blank" } : { kind: "untimed" };
     }
-    // check and morning come before the drill: today they are owed once it has run
+    // check, morning and set come before the drill: today they are owed once it has run
     if (day === today && !drillMs.has(day)) return { kind: "blank" };
+    if (part === "set") return day < (starts.set ?? "") ? { kind: "blank" } : { kind: "untimed" };
     if (part === "check") return day < (starts.check ?? "") ? { kind: "blank" } : { kind: "untimed" };
     // morning items exist only when there was a sheet the night before
     const lastNight = cell(addDays(day, -1), "night").kind;
@@ -132,7 +138,7 @@ export function aggregate(rows: readonly Row[], { today, starts = {} }: Options)
   }
 
   const days: DayTime[] = [...studied].sort().map((day) => {
-    const c = { check: cell(day, "check"), morning: cell(day, "morning"), night: cell(day, "night") };
+    const c = { check: cell(day, "check"), morning: cell(day, "morning"), set: cell(day, "set"), night: cell(day, "night") };
     const t = (x: Cell) => (x.kind === "timed" ? x.tenths : 0);
     const u = (x: Cell) => (x.kind === "untimed" ? 1 : 0);
     const preTimed = c.check.kind === "timed" || c.morning.kind === "timed";
@@ -144,8 +150,8 @@ export function aggregate(rows: readonly Row[], { today, starts = {} }: Options)
       pre,
       preUntimed: u(c.check) + u(c.morning),
       drill,
-      total: (pre ?? 0) + (drill ?? 0) + t(c.night),
-      untimed: u(c.check) + u(c.morning) + u(c.night),
+      total: (pre ?? 0) + t(c.set) + (drill ?? 0) + t(c.night),
+      untimed: u(c.check) + u(c.morning) + u(c.set) + u(c.night),
     };
   });
 
@@ -155,6 +161,7 @@ export function aggregate(rows: readonly Row[], { today, starts = {} }: Options)
   };
   const totals: Totals = {
     pre: sum((d) => d.pre),
+    set: sum((d) => (d.set.kind === "timed" ? d.set.tenths : null)),
     drill: sum((d) => d.drill),
     night: sum((d) => (d.night.kind === "timed" ? d.night.tenths : null)),
     total: days.reduce((a, d) => a + d.total, 0),

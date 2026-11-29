@@ -11,7 +11,7 @@ Lines 01–05 are the hi-fi's (`time-hifi-prompt.md`). `subj: him` on 5 of 25. J
 - time.normal.06 · No dash is a zero. A dash is a question. ほらね.
 - time.normal.07 · Bars only grow from a stopwatch. I never guess. とうぜん. · subj: him
 - time.normal.08 · Measured means measured. The rest stays a dash. しょうじきに.
-- time.normal.09 · Three colors, three parts: check, drill, night sheet. · needs: three parts drawn
+- time.normal.09 · Four colors, four parts: check, set, drill, night sheet. · needs: four parts drawn (set added 2026-11-29)
 - time.normal.10 · Tap any dash to time it. どうぞ. · needs: entry opens from a cell
 - time.normal.11 · The total says how many parts are untimed. Read both.
 

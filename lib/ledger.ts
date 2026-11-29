@@ -38,7 +38,7 @@ export interface TimeRow {
   type: "time";
   /** the study day it counts for — chosen, not taken from the clock */
   day: string;
-  part: "check" | "morning" | "night";
+  part: "check" | "morning" | "set" | "night";
   /** null = no time: back to untimed, or with `none`, the part did not happen */
   ms: number | null;
   none?: true;

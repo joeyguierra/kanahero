@@ -52,7 +52,8 @@ items" (no same-day new words, arm B untouched, sealed items fixed).
    gap) excluded; 聞く (B) void, 飲む (A) flagged (night-1 contamination).
 3. Log each drill day under `results.md` → Log from the ledger (session times are UTC+7).
 4. **Time per day** (`results.md` → Time per day, learner 2026-11-24): ask for a time on every
-   part (check, morning items, split A, night sheet); drill minutes from the ledger. Update the row
+   part (check, morning items, ordered set (from 2026-11-29; `/time` → `ORDERED SET`), split A,
+   night sheet); drill minutes from the ledger. Update the row
    each time a part ends; separate columns + total. Never estimate an untimed part.
    **All times in m:ss, in chat and in files — never decimal minutes** (learner, 2026-11-26).
    **Time prompts — every agent, every time** (`decisions.md` 2026-11-24, "Time prompts"):
