@@ -36,8 +36,12 @@ const DAY2 = new Date(2026, 10, 15, 10, 0);
 const DAY3 = new Date(2026, 10, 16, 10, 0);
 
 const LIST = JSON.parse(await readFile(new URL("../public/words/n5.json", import.meta.url)));
-const order = LIST.map((w) => w.write);
-assert.deepEqual(order.slice(0, 4), ["する", "何", "あの", "言う"], "the list this script was written against");
+// the drill's queue: the list without its parked words (SPEC-park-closed-sets)
+const order = LIST.filter((w) => !w.park).map((w) => w.write);
+assert.deepEqual(order.slice(0, 4), ["する", "何", "言う", "パン"], "the list this script was written against");
+assert.equal(LIST[2].park, "grammar", "あの, third in the list, is parked: the first deal skips it");
+const YUUBE = order.indexOf("ゆうべ");
+assert.ok(YUUBE > 11 && YUUBE < 30, "the seeds in step 7 lean on where ゆうべ sits");
 
 const context = await browser.newContext(VIEW);
 const page = await context.newPage();
@@ -164,7 +168,7 @@ assert.equal(seen[0].head, "PROMPT 1 / 10");
 assert.equal(seen[6].head, "PROMPT 6 / 10", "a miss does not advance the count");
 assert.equal(seen[6].prompt, "HIRAGANA to do", "a kana word: the script and the meaning alone");
 assert.match(seen[1].prompt, /^KANJI /);
-assert.match(seen[4].prompt, /^KATAKANA /);
+assert.match(seen[3].prompt, /^KATAKANA /);
 assert.ok(seen.every((s) => s.kanji === ""), "none of the first ten has a kanji form to show");
 console.log("2. first run: trials that name their script, the ink gate, a fixed board, a miss back five later");
 
@@ -289,17 +293,17 @@ console.log("6. next day: due first then new; a tap hurries the prompt; a got-it
 // --- 7. the pile stops at 40 ---
 // Seeded: 38 words already written today, five more due — ゆうべ among them.
 await page.clock.setFixedTime(DAY3);
-await page.evaluate((order) => {
+await page.evaluate(({ order, YUUBE }) => {
   const items = {};
   order.slice(30, 68).forEach((id) => {
     items[id] = { id, rung: 2, due: "2026-11-19", lastDay: "2026-11-16", seen: true };
   });
-  [order[17], order[2], order[3], order[4], order[5]].forEach((id, k) => {
+  [order[YUUBE], order[2], order[3], order[4], order[5]].forEach((id, k) => {
     const due = k === 0 ? "2026-11-13" : "2026-11-16";
     items[id] = { id, rung: 1, due, lastDay: "2026-11-12", seen: true };
   });
   localStorage.setItem("kanahero:v7", JSON.stringify({ version: 2, items }));
-}, order);
+}, { order, YUUBE });
 await page.reload();
 await page.waitForSelector(".v7Counts");
 assert.equal(await big(page), "2 due · 0 new", "38 written today leaves room for two, and none of them new");

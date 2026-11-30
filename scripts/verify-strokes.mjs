@@ -4,6 +4,8 @@
 // - the list keeps its promises: unique written forms, unique meanings
 // - every kanji upgrade (a word marked `upgrade`, written as its `kanji`) can
 //   be drawn, and is an id no list word and no other upgrade has
+// - exactly the 31 closed-set words are parked (SPEC-park-closed-sets §2.2),
+//   and none of them is marked `upgrade`
 // - the research copy of the list is byte-identical to the shipped one
 // - viewBox is 0 0 1024 1024 (the canvas is square because of this)
 // - has a shadows group and a strokes group
@@ -113,6 +115,42 @@ for (const w of words.filter((x) => x.upgrade !== undefined)) {
   for (const ch of w.kanji) await check(ch, `upgrade of ${w.write}`);
 }
 console.log(`upgrades: ${upgrades.size} words, ${checked.size - beforeUp} more characters`);
+
+// Parked words (SPEC-park-closed-sets §2.2): named in a decision entry, never
+// parked by anything else. Compared by written form.
+const PARKED = {
+  set: "一 二 三 四 五 六 七 八 九 十 ゼロ 百 千 万 一人 二人",
+  grammar: "これ それ あれ どれ この その あの ここ そこ あそこ どこ こちら そちら どちら こんな",
+};
+for (const w of words.filter((x) => x.park !== undefined)) {
+  if (!(w.park in PARKED)) {
+    bad++;
+    console.error(`BAD n5: "${w.write}" has park "${w.park}"`);
+  }
+  if (w.upgrade !== undefined) {
+    bad++;
+    console.error(`BAD n5: "${w.write}" is parked and marked upgrade`);
+  }
+}
+let parked = 0;
+for (const [kind, list] of Object.entries(PARKED)) {
+  const want = new Set(list.split(" "));
+  const got = new Set(words.filter((w) => w.park === kind).map((w) => w.write));
+  parked += got.size;
+  for (const id of want) {
+    if (!got.has(id)) {
+      bad++;
+      console.error(`BAD n5: "${id}" should be parked as "${kind}"`);
+    }
+  }
+  for (const id of got) {
+    if (!want.has(id)) {
+      bad++;
+      console.error(`BAD n5: "${id}" is parked as "${kind}" but no decision names it`);
+    }
+  }
+}
+console.log(`parked: ${parked} words, ${words.length - parked} in the queue`);
 
 console.log(`\n${checked.size - bad}/${checked.size} files OK (${kanaCount} kana, ${words.length} words covered)`);
 console.log("animatable path counts (includes split segments for self-intersecting strokes):");

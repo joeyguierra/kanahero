@@ -24,6 +24,17 @@ a doctrine test, the conflict gets surfaced, not ignored.
   confirmation, never moved forward in the schedule, and tagged **[slip]** so slips can be counted.
   Earlier cases logged before the tag: 五 → こ (d6), 入れる → じれる (d9), バ for べ (night 1).
   Form slips count too: a form recognised in English but written with a part missing.
+- **Parked words** (`decisions.md` 2026-11-29, "Closed-set words are parked"; **not shipped yet —
+  ship date: —**). From the ship date, 31 of the 210 list words (16 numbers, 15 demonstratives) are
+  never dealt by the drill. How the numbers read from that day:
+  - **Words introduced** still counts every word ever shown, parked or not, and each log line adds
+    "of which parked: n".
+  - **The queue** is 179 words, not 210. Pace is counted on the queue: words not yet shown,
+    parked words left out.
+  - **Writing recall (ledger)** no longer includes parked words. First-try numbers from the ship
+    date are not like-for-like with earlier days; say so when comparing across it.
+  - **Receptive probe / pre-drill check:** unchanged. Parked words that were shown stay in it.
+  - A parked word's ledger rows are kept and simply stop at the ship date.
 - **Time per day:** every part timed separately (stopwatch on paper; drill from the ledger
   session `startTs`→`endTs`), then summed. "—" = not timed; totals count measured parts only and
   never fill a gap with an estimate.
@@ -242,6 +253,40 @@ a doctrine test, the conflict gets surfaced, not ignored.
   hold fixed 6 days through 12-19 (`decisions.md`, amendment 2026-11-28). Day-13 new word 高い gets
   its first check on 11-29 after a 2-day gap (n = 1 for the rest-day test this week).
 
+- **Day 14 — 2026-11-29** (week 3, Sun) · 1 session (14:09:50–14:20:17), after the day-14 check and
+  set practice 1 · due 40 · fresh 0 · up 0 · done 43 · missed 3 · **10:26**
+  - First drill on the kanji-upgrade build (`PILE_MAX` 40; session rows now carry `up`).
+  - **Writing recall, due words, first try: 37 / 40.** ✗ つかう (2 attempts, first 44.5 s) · 高い (2) ·
+    時間 (2 — also ✗ in writing on d11; ✓ in the last two checks).
+    Writing/reading split: 高い ✓ in the morning check (reading + meaning), ✗ in writing — its first
+    return, 2 days after introduction (rest day). ちょっと and あそこ (✗ d13) both ✓.
+  - **New words: 0. Upgrades: 0.** The pile was 40 reviews after the rest day (0 fresh was expected:
+    `decisions.md` 2026-11-22, held 11-28). Words introduced to date: 99 (unchanged since day 13).
+  - All 43 attempts: 40 ✓ / 3 ✗. Median 12.6 s (d13: 11.9).
+  - The export held **only 2026-11-29 rows** (2 time rows, 43 items, 1 session); earlier exports
+    carried the whole ledger. To confirm with the learner: export changed, or history missing.
+  - /time rows in the export: check 13:36 · set 3:33 (manual; the set slot shipped today).
+
+- **Day 15 — 2026-11-30** (week 3, Mon) · 1 session (14:39:43–14:52:11), after the day-15 check,
+  morning items and set practice 2 · due 25 · fresh 13 (10 new + 3 upgrades) · up 3 · done 43 ·
+  missed 5 · **12:27**
+  - **Writing recall, due words, first try: 25 / 25.** 時間 ✓ (24.8 s; ✗ on d11 and d14) · 高い ✓
+    (✗ d14) · つかう ✓ (✗ d14).
+  - **New words, first try (study trial): 9 / 10.** ✓ あれ いつ 一人 かえる 万 コーヒー すき 百 いちばん ·
+    ✗ 学校 (4 attempts: ✗ ✗ ✗ ✓, 33–36 s each). New kanji: 一人 万 百 学校.
+    **Words introduced to date: 109** (upgrades not counted).
+  - **First kanji upgrades (3):** 分かる ✓ (1 attempt, 18.0 s) · 私 ✓ (1, 20.0 s) · **乗る ✗ ✗ ✓**
+    (3 attempts, 38–46 s). Upgrade first try 2 / 3; attempts per upgrade 1 · 1 · 3. Same-day ordinary
+    new kanji: 一人 1 · 万 1 · 百 1 · 学校 4 (`spec/SPEC-kanji-upgrade.md` §5 compares these at ~15
+    upgrades). None of the three kana words (のる わかる わたし) was written today, as ruled.
+  - All 43 attempts: 38 ✓ / 5 ✗. Median 13.7 s (d14: 12.6).
+  - **Closed-set parking was not live for this drill** (`decisions.md` 2026-11-29 targeted "before
+    the day-15 drill"; no code yet, spec uncommitted). Four of the 10 new-word slots went to words
+    that decision parks: **あれ · 一人 · 万 · 百** — now shown (shown 23 · not shown 8 of the 31).
+    Parked-to-be words also came as reviews: そこ 六 八.
+  - Export again held only the day's rows (3 time rows, 43 items, 1 session).
+  - /time rows in the export: check 10:49 · morning 6:03 · set 5:20.
+
 ## Time per day
 <!-- added 2026-11-24 at the learner's request. All times m:ss (learner, 2026-11-26: no decimal minutes). Drill = ledger sessions summed.
      Check = pre-drill check. Morning = the nightly point's morning items. Split A = same-day
@@ -262,7 +307,8 @@ a doctrine test, the conflict gets surfaced, not ignored.
 | 12 | 11-26 | 8:17 | 3:28 | 7:06 | 0:30 | 16:27 | | **35:48** |
 | 13 | 11-27 | 9:37 | 3:26 | 8:18 | — (split ended) | 15:00 | | **36:21** |
 | — | 11-28 | rest | | | | | | |
-| 14 | 11-29 | 13:36 | none (rest night) | | — | | 3:33 (set 1, practice 1) | **17:09** (so far) |
+| 14 | 11-29 | 13:36 | none (rest night) | 10:26 | — | 32:00 | 3:33 (set 1, practice 1) | **59:35** |
+| 15 | 11-30 | 10:49 | 6:03 | 12:27 | — | | 5:20 (set 1, practice 2) | **34:39** (before the night sheet) |
 
 - Checks before day 8 were untimed; the grammar/listening baseline (day 9) is a one-off and not in
   the table. From night 2 on, time the night sheet and the split A check.
@@ -551,6 +597,33 @@ a doctrine test, the conflict gets surfaced, not ignored.
     12-06 → 飲む 聞く 四 クラス ゆうめい だいじょうぶ. 12-11 → 何 見る 人 一 今 食べる 新しい.
     12-13 → the 19 Part-5 ✓ words, 行く included (14-day gap).
 
+- **2026-11-30 (day 15, before drilling) — pre-drill check, 40 words, paper (photo)**
+  - **Time: 10:49 for 40 words (≈ 16 s / word).** Morning items timed separately: 6:03.
+    Third 40-word check; all three over the ~10 min line (11:11 · 13:36 · 10:49).
+  - Built from check history (day 14 had no new words, so no first check). Exactly 40 due, nothing
+    slid. Parked words (`decisions.md` 2026-11-29, "Closed-set words are parked") stayed in the
+    check by that decision's default.
+  - **Total 40 / 40** — second perfect check (first: d9, 29 / 29). Kanji 13 / 13 (reading + meaning).
+  - **Part 1 — missed on 11-29: 3 / 3.** よく often (first ✓ after 2 blanks) · とる to take (first ✓
+    after 3 blanks) · もう already (✗ "also" yesterday).
+  - **Part 2 — first ✓ on 11-29, 1-day gap: 3 / 3.** 高い たかい · 八 はち · あまり.
+  - **Part 3 — slid from 11-29: 13 / 13.** 三 さん · 先 さき ahead · もつ · しる · 先生 せんせい · 日 ひ ·
+    今日 きょう · ゼロ · こちら · ところ · つくる · じぶん "self" · まだ "not yet".
+  - **Part 4 — ✓✓, 3-day gap: 5 / 5.** 中 なか · ページ · もの · 時間 じかん · つかう.
+  - **Part 5 — 7-day gap: 16 / 16.** わたし テレビ どう くらい "dark" · この "this (noun)" · 外 そと ·
+    来る くる to come · やる · ちがう · 多分 たぶん · ここ · カメラ · その "that (before noun)" · そこ
+    "that place" · 電気 でんき · できる "possible / available" (✓ as d9: N5 sense is can do).
+  - Next checks: **12-01:** よく とる もう + day-15 new words (あれ いつ 一人 かえる 万 コーヒー すき 百 いちばん 学校) +
+    first check of the upgrades 乗る 分かる 私 (the kana のる わかる わたし then leave the check queue:
+    drop のる わかる from 12-13 and わたし from 12-14) = 16. **12-02:** 出す 六 上 多い ぜんぶ また あそこ
+    カレー だれ + 前 話 みんな パーティー おいしい 五. **12-03:** 入れる けっこう 書く 入る つとめる 後 どこ +
+    高い 八 あまり. **12-04:** おととい 買う あの 言う 出る. 12-05 rest. **12-06:** 飲む 聞く 四 クラス ゆうめい
+    だいじょうぶ. **12-07:** 先 もつ しる 先生 日 今日 ゼロ こちら ところ つくる じぶん まだ 中 ページ もの 時間
+    つかう (7-day gap). 12-11 → 何 見る 人 一 今 食べる 新しい. 12-13 → the 19 words of 11-29 Part 5.
+    **12-14:** 三 + the 16 words of today's Part 5 (14-day gap).
+  - The cap overflow of 11-29 / 11-30 was the rest day's pile-up; the next four checks are 3–15
+    words plus new ones.
+
 ## Experiments
 - **Split: same-day reading check, from 2026-11-17** (`decisions.md`, same date)
   - Each day's new kanji words split in pairs (matched by type), one of each pair to A, one to B.
@@ -723,6 +796,59 @@ a doctrine test, the conflict gets surfaced, not ignored.
     **e + る** (つける, 入れる) in the night ladder — both right in morning items. Watch whether e + る
     holds in E/D from 11-29. "wasn't" → ませんでした now ✓.
 
+- **Night 6 — 2026-11-29 (Sun), evening · point: Minna L5 へ + 行きます / 来ます · で (vehicle).** First
+  sheet in the new shape (`decisions.md` 2026-11-26): A 3 · B 4 · C 4 · D 8 (て-form 4 + still-missed
+  polite 4) · E 5 = 24 items. Paper, photo, **self-graded in red**, model-checked. **Time 32:00**
+  (night 5, 16 items: 15:00) — over the ~25 min flag line; 80 s an item against 56 s.
+  Words: drill words 1–99 only; no new words today (0 fresh); 聞く 出る kept out of D; no sealed-check
+  sentence reused. バス is the only vehicle taught, so every で item used it.
+  - **B, JP → EN: 3 / 4.** ✓ 先生はバスでクラスへ行きます · どこへ行きますか · わたしはバスで行きません.
+    ✗ 4 あの人はゆうべここへ来ました → "went here" (来る = come; the open "come" item from day 3 and
+    night 1). へ read right in all four.
+  - **C, EN → JP: 4 / 4 (learner's grade).** おとといクラスへ行きました · バスで来ましたか · 今日ここへ
+    来ます · バスでパーティーへ行きませんでした. へ and で placed right every time (B + C: 8 / 8 uses).
+    Notes: みんな written **みな** twice (9, 10; ん dropped — みな is also a real form of the word, the
+    drill spells it みんな) · 11 バス reads as **ベス** in the photo (ink; not confirmed).
+  - **D, て-form (new set, two groups: drop-る → て · う/つ/る → って): 2 / 4.** ✓ 見て · つけて.
+    ✗ 買う → **買うって** · ✗ のる → **のるて**. Drop-る 2 / 2; って group 0 / 2 — the dictionary ending
+    kept before the new ending, the same move as 言うません / 聞くません / もつます on the polite stem.
+  - **D, still-missed polite: 1 / 4.** ✗ 16 つける → turned on: **つけます** (stem ✓ — no
+    り this time; past dropped) · ✗ 17 入れる → didn't put in: **入れりませんでした** (り; the same answer as
+    night 5) · ✗ 19 いる → wasn't: **いりませんでした** (り back; night 5 had いませんでした ✓).
+    ✓ 18 もつ → hold: **もちます** (ink unclear in the photo; learner confirmed correct). Night 5 had
+    もつます — the つ → ち stem now ✓.
+  - **E, mixed review: 3 / 5 (learner's grade).**
+    ✓ 20 に: 先生はホテルに入りました → "The teacher went in the hotel".
+    ✓ 21 じゃありません: これはカレーじゃありません.
+    ✗ 22 の / も: the sheet had これ**も**先生のカメラですか; the learner copied it as これ**は**… and
+    translated what he wrote ("Is this the teacher's camera?"). の ✓; も lost at copying, not at
+    reading. Learner's ✗ kept.
+    ✓ 23 これ: "This is a new camera" → **このカメラは新しいです** ("This camera is new"). Learner ✓;
+    model ½ — correct Japanese, but これ standing alone was the target (これは新しいカメラです), and the
+    same swap to この + noun was made on 11-27 (morning item 32). Second time.
+    ✗ 24 その: その話はほんとうですか → "Is **this** story true?" (その = that).
+  - **Total (B–E, 21 graded items): 13 / 21.**
+  - **E schedule after tonight:** に ✓✓ → 12-06 · です / じゃありません / か ✓✓ → 12-06 · の / も ✗ →
+    11-30 (2 items) · これ / それ · この / その / あの ✗ → 11-30 (2 items) · ここ / そこ / あそこ / どこ due
+    11-30 (first return) · へ / で: morning items 11-30 → point 2 / 2 ✓ → 12-03 · の / も ✗ again in the
+    morning review item (11-30).
+  - Pattern: the night's new point at ceiling again (8 / 8); the misses are forms (5 of 8 in D)
+    and the この / その family. Polite forms 1 / 4 against night 5's 2 / 5 on the night the て-form
+    was added — one night, no conclusion.
+
+  - **Night 6 morning items (2026-11-30, after the d15 check, cold, handwritten). Time 6:03.**
+    New four-item shape (1 meaning + 1 production on the point · 1 form · 1 review).
+    ✓ 25 先生は今日バスでパーティーへ行きます → "The teacher is going to the party by bus today." ·
+    ½ 26 That person over there didn't come to class last night → あの人は**ゆべ**(し)クラスへ
+    来ませんでした (あの ✓, へ ✓, 来る for "come" ✓, past negative ✓; ゆうべ long vowel dropped, a stray
+    し-like mark after it — spelling costs half by the learner's rule) ·
+    ✗ 27 つかう → て-form → **つきって** as read from the photo (target つかって; って ending ✓, か → き) ·
+    ✗ 28 (review, の / も) わたしもその人の先生です → "That person over there is also my teacher"
+    (target: I am also that person's teacher — の read backwards, も attached to the wrong noun,
+    その read as "over there").
+    **Point (へ / で) 2 / 2 · form 0 / 1 · review 0 / 1 · total 1.5 / 4.**
+    Long vowel dropped in writing, third word: ゆうめい → ゆめい · ようび → よび · ゆうべ → ゆべ.
+
 ## Ordered sets (paper trial, `decisions.md` 2026-11-29)
 <!-- One cue, write the whole set in order: kanji + reading in kana. A line is right only when both
      are right; the set is right for the day only when every line is. Done = right on 3 separate days. -->
@@ -742,6 +868,21 @@ a doctrine test, the conflict gets surfaced, not ignored.
     (baseline; night 3 morning item). Consistent, so scored ✗, not a slip.
   - Kanji: one attempt in eight lines (火日). 日 is a drill word; 曜 and the six day kanji have never
     been drilled.
+- **Set 1 · days of the week — practice 2 (try 1, in order) — 2026-11-30 (day 15), after the check
+  and morning items, before the drill. Time 5:20** (practice 1: 3:33; more was written).
+  - **Lines right (kanji + reading): 5 / 8** (practice 1: 0 / 8). Kanji 5 / 8 · reading 5 / 8.
+  - Per line: Mon げつようび 月曜日 **right** · Tue かようび 火曜日 **right** · Wed **すようび** (すいようび; い
+    missing), kanji blank → **form error + blank** · Thu もくようび 木曜日 **right** · Fri きんようび 金曜日
+    **right** · Sat **blank** (土曜日 どようび) · Sun にちようび 日曜日 **right** · 何曜日 **blank** (not
+    attempted either day; no line written for it).
+  - **Swaps: 0** (practice 1: three day parts on the wrong day). **ようび right on all 6 attempts**
+    (practice 1: よび on 5 of 5).
+  - 曜 written from memory after one correction and one study pass; the right-hand side is
+    approximate in the photo (not checked stroke by stroke). Counted ✓.
+  - Against `research/11` finding 3's prediction (last errors are swaps): after one day the
+    remaining errors are 2–3 blanks and 1 form error, no swaps. Too early to read.
+  - Next: try 1 again (in order) on 12-01.
+
 
 ## Week 1 review — 2026-11-15 → 11-22
 - **Drill:** 7 of 8 days · 100.6 min · 63 words introduced · 254 attempts, 193 ✓ (76%).

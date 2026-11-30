@@ -27,7 +27,7 @@ const load = (name) => import(pathToFileURL(path.join(dir, `${name}.mjs`)).href)
 const S = await load("schedule");
 const { requeue, REQUEUE_AT } = await load("session");
 const St = await load("store");
-const { promptFor, upgradesOf } = await load("words");
+const { promptFor, queueOf, upgradesOf } = await load("words");
 
 const D = "2026-11-14";
 const D2 = "2026-11-15";
@@ -467,6 +467,65 @@ rule("upgrade 12: an upgraded word's cue has the reading on a trial and none oth
   assert.deepEqual(promptFor(ups[0], true), { script: "kanji", main: "to ride", reading: "のる" });
   assert.deepEqual(promptFor(ups[0]), { script: "kanji", main: "to ride" });
   assert.deepEqual(promptFor(list[2]), { script: "kanji", main: "water", reading: "みず" }, "any other kanji word keeps its reading");
+});
+
+// ---- parked closed-set words (SPEC-park-closed-sets §2, gates §4) ----
+// Fixed dates, T as above. A 14-word list whose 3rd and 8th words are parked.
+
+const word = (write, park) => ({
+  order: 0, write, ask: "hiragana", reading: write, kanji: null, romaji: "r", meaning: `m-${write}`,
+  ...(park ? { park } : {}),
+});
+const PLIST = many("p", 14, (id, j) => word(id, j === 2 ? "grammar" : j === 7 ? "set" : undefined));
+const deckFor = (list) => {
+  const q = queueOf(list);
+  return St.deckOf(q.map((w) => w.write), upgradesOf(q).map((w) => [w.upgradeOf, w.write]));
+};
+const PDECK = deckFor(PLIST);
+const UNMARKED = deckFor(PLIST.map((w) => word(w.write)));
+const pid = (j) => PLIST[j].write;
+
+rule("park 1: queueOf drops parked words and keeps list order", () => {
+  assert.deepEqual(queueOf(PLIST).map((w) => w.write), PLIST.map((w) => w.write).filter((_, j) => j !== 2 && j !== 7));
+  assert.equal(PLIST.length, 14, "the list itself is left whole");
+  const marked = [{ ...word("のる", "set"), kanji: "乗る", upgrade: true }];
+  assert.deepEqual(upgradesOf(queueOf(marked)), [], "a parked word never produces an upgrade");
+});
+
+rule("park 2: first run — the ten new words skip the parked one", () => {
+  const q = St.buildQueue(St.emptyState(), PDECK, T);
+  assert.deepEqual(ids(q), [0, 1, 3, 4, 5, 6, 8, 9, 10, 11].map(pid));
+  assert.deepEqual(St.todayView(St.emptyState(), PDECK, T), { kind: "deal", due: 0, fresh: 10, next: null });
+});
+
+for (const [k, rung] of [[3, 2], [4, 5]]) {
+  rule(`park ${k}: a parked word at rung ${rung}, due today — not due, not held, not in the next line`, () => {
+    const today = stateOf([seen(pid(2), T, rung, day(-3))]);
+    assert.deepEqual(dealOf(today, PDECK, T, { newLeft: 0 }), { due: [], ups: [], fresh: [], held: 0 });
+    assert.equal(dealOf(today, PDECK, T, { newLeft: 0, room: 0 }).held, 0);
+    assert.ok(!ids(St.buildQueue(today, PDECK, T)).includes(pid(2)));
+    assert.deepEqual(St.todayView(today, PDECK, T), { kind: "deal", due: 0, fresh: 10, next: null });
+    const ahead = stateOf([seen(pid(2), day(1), rung, day(-2)), seen(pid(0), day(3), 2, T)]);
+    assert.deepEqual(St.todayView(ahead, PDECK, T).next, { day: day(3), count: 1 }, "next counts the queue only");
+    assert.deepEqual(today.items[pid(2)], seen(pid(2), T, rung, day(-3)), "its saved state is untouched");
+  });
+}
+
+rule("park 5: only parked words left unseen and nothing due → done, no MORE", () => {
+  const st = stateOf(queueOf(PLIST).map((w) => seen(w.write, day(5), 3, day(-2))));
+  assert.deepEqual(St.todayView(st, PDECK, T), { kind: "done", due: 0, fresh: 0, next: { day: day(5), count: 12 } });
+  assert.deepEqual(St.buildQueue(st, PDECK, T), []);
+  assert.deepEqual(St.buildQueue(st, PDECK, T, true), [], "MORE has nothing to give");
+});
+
+rule("park 6: the mark removed — the rung-2 word is a young review again, with its saved state", () => {
+  const st = stateOf([seen(pid(2), day(-4), 2, day(-7))]);
+  assert.ok(!ids(St.buildQueue(st, PDECK, T)).includes(pid(2)));
+  const q = St.buildQueue(st, UNMARKED, T);
+  assert.deepEqual(q[0], { id: pid(2), trial: false }, "overdue: dealt first, as a review");
+  assert.equal(St.todayView(st, UNMARKED, T).due, 1);
+  const after = St.applyGrade(st, q[0], T, true);
+  assert.deepEqual(after.items[pid(2)], seen(pid(2), day(7), 3, T), "it climbs from the rung it stopped on");
 });
 
 await rm(dir, { recursive: true, force: true });

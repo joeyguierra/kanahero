@@ -436,6 +436,7 @@ gaps; near zero for a month → fewer.
    tags derogatory or vulgar stay out. No word is judged by hand. The tag also keeps prompts
    unique (俺 / 僕 / わたし all mean "I"). UI: `backlog.md` 2026-11-29.
 4. **Positions 1–210 do not move.** Nothing already placed is pulled or reordered.
+   *Amended 2026-11-29: closed-set words are parked, not moved — "Closed-set words are parked" below.*
 5. **Out of the queue:** ordered-set words (next entry) · set phrases (reference table only;
    baseline 26 / 32, `results.md` 2026-11-27) · the second of a same-sounding pair, until audio and
    the pitch line exist (learner: a word's identity is never just its spelling; twins and their
@@ -498,6 +499,7 @@ you could recite gets its own exercise.**
   flag: week 4 is full; a spec by then and a build in week 5 is more realistic.
 - **The drill:** no more ordered-set words enter it. Words already shown stay and may repeat in
   their set. The seven still unseen in the 210 (万 百 七 九 千 一人 二人) **run as placed**.
+  *Amended 2026-11-29: all 16 number words are parked, shown or not — "Closed-set words are parked" below.*
 - This also settles the counters question that was due by week 4: counters are sets.
 
 **The sets (order after weekdays mostly follows Minna).**
@@ -555,3 +557,89 @@ set time climbing while its scores stay flat.
   finding 5, by analogy. No study tests this on a series — grade C.
 - **Falsified by.** The tripwire firing (the fallback costs days without fixing access) · the
   two-week cold test under ~80% · set time climbing while scores stay flat (baseline 3:33).
+
+## 2026-11-29 · Closed-set words are parked in the drill (numbers, demonstratives) — built 2026-11-30, not shipped
+
+*Drafted by the agent from the learner's rulings of 2026-11-29; the rulings are his, the wording
+is the agent's. Spec: `spec/SPEC-park-closed-sets.md`. Target: live before the day-15 drill
+(Mon 2026-11-30).*
+*Amended 2026-11-30: that target was missed. Day 15 ran on the old build and showed あれ 一人 万 百,
+so the count is now 23 shown, 8 not. Built and gated the same day, after the drill; new target:
+live before the day-16 drill (Tue 2026-12-01).*
+
+**Decision.** A word that belongs to a closed set owned by another running exercise leaves the
+writing drill. It is **parked**: never dealt again, as a new word or as a review, with its history
+kept. Two groups now, 31 of the 210 (19 shown, 12 not, if the 99 introduced are positions 1–99):
+- **Numbers (16)** → the ordered sets: 一 二 三 四 五 六 八 十 ゼロ · 七 九 百 千 万 · 一人 二人.
+- **Demonstratives (15)** → the nightly grammar sequence: これ それ あれ どれ · この その あの ·
+  ここ そこ あそこ どこ · こちら そちら どちら · こんな.
+
+**Rulings (learner, 2026-11-29).**
+1. **Park all now, mid-ladder included.** A shown word stops wherever it is on the ladder; it does
+   not finish its three correct returns first.
+2. **Relative time is not parked for now** (今日, きのう, あした, 毎日…). It stays in the queue.
+3. **Numbers:** writing stops until their set starts. Accepted, for the data: the set's first
+   practice is the measure of what the gap cost.
+4. **Demonstratives follow Minna.** A demonstrative not yet shown (あれ どれ こんな どちら そちら) is
+   learned when the grammar sequence reaches it, and not before.
+
+**The line (so this does not spread by reflex).** A word is parked only if all three hold:
+1. it is a member of a **closed set**: a series in the ordered-sets list, or one table of forms
+   that the grammar sequence teaches as a point;
+2. **a running exercise owns that set** and asks for the word in writing: the ordered-set
+   practice, or the night sheet with its review block;
+3. the word is **named in a decision entry**. No agent parks a word on its own.
+Anything else stays in the queue. Today that means: question words outside the demonstrative table
+(何 だれ いつ どう), position words (前 後ろ 上 下 中 外 右 左), わたし and あなた, 半 and 半分, いちばん.
+"It is grammar" or "it is easy" is not a reason; "another exercise already asks for it" is.
+This passes "Personal gap, concept fix": the gap is named as a category of the language and an
+exercise, not as the learner's words.
+
+**What this amends.**
+- "The queue past 210", ruling 4 ("Positions 1–210 do not move. Nothing already placed is
+  pulled"): the `order` numbers still do not move. Parked words are skipped, not removed.
+- "Ordered sets", The drill ("Words already shown stay… the seven still unseen run as placed"):
+  replaced for number words. All 16 are parked.
+- "Ordered sets", Left out ("grids with no order to recite (これ / それ / あれ…)"): demonstratives
+  still get no set. They leave the queue anyway, to the grammar sequence. Position words and
+  family terms are unchanged.
+- The queue past 210 follows the same line: どの, あちら, どんな, あっち, こっち, そっち, どっち come out
+  of the candidate list (`research/10`) when it is next built.
+
+**Outside the app.**
+- **Pre-drill check: unchanged.** A parked word that has been shown stays on its own check
+  schedule ("Check and drill keep separate schedules"), so reading and meaning are still measured
+  while writing is off. *Agent's default, to confirm.*
+- **Check and sheet items:** a parked word never shown counts as not taught ("Building check and
+  sheet items"). It appears only when its own Minna point or its own set introduces it.
+- **Counting:** `results.md` → Definitions, "Parked words".
+
+**Why.** Learner: drill slots are going to words that other exercises already cover. Agent's
+count: the 12 not yet shown would each take a new-word slot and three young returns (about 48
+slots); the 19 shown cost only what is left of their ladders, and known words' late reviews never
+displace a new word. So the slot gain is about one day of new words in this batch. The stronger
+reason is fit: the drill prompts a kana word by its meaning alone, which separates あの, その and
+この only by "that / that over there / this", and the learner's misses are already family mix-ups
+(`HANDOFF-week2.md`); confusable items are better practised side by side (`research/08` finding 4),
+which the night sheet does. **No finding supports parking itself. Grade C, reasoning.**
+
+**Agent's objection, recorded.** The agent advised letting shown words finish to three correct
+returns before parking, since the first three spaced returns carry most of the gain (`00-survey`
+#2), and the kanji-upgrade rule parks only at known. The learner ruled park now. So some number
+and demonstrative words stop with fewer than three returns; which ones, from the ledger at ship.
+
+**Reverses if** (spec §5).
+- Night-sheet review and morning review items on the demonstrative points under ~70% across two
+  weeks → the demonstratives go back.
+- The pre-drill check on parked words, reading and meaning, clearly below its level before parking.
+- New words per drill day do not rise, two weeks before against two weeks after: the slots were
+  not the constraint.
+- Set 2, practice 1 is the measurement for numbers; it has no pass mark.
+Going back is taking the mark off; a word returns with the state it had.
+
+**Open (not ruled).**
+- 半 (164, not shown): it is in set 5 by the sets list, so by "no more ordered-set words enter the
+  drill" it should not be dealt, but it was not in the "seven unseen" and is not in the 31.
+- どう: Minna teaches it as "how", not with the demonstrative table. Left in the queue. The
+  matching words past 210 (こう, そう) are at the top of the candidate list.
+- When relative time leaves: with set 9, or earlier if set 9 moves up.

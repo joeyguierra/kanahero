@@ -5,6 +5,8 @@
 // item id, forever), and every `meaning` is unique (a kana word is prompted by
 // its meaning alone). A kana word marked `upgrade` comes back as its kanji
 // once it is known (SPEC-kanji-upgrade); that word is derived by upgradesOf.
+// A word marked `park` belongs to another exercise and is left out of the
+// drill by queueOf (SPEC-park-closed-sets).
 
 export type Script = "hiragana" | "katakana" | "kanji";
 
@@ -21,6 +23,9 @@ export interface Word {
   kanji: string | null;
   /** a word asked in hiragana that comes back as its `kanji` once it is known */
   upgrade?: true;
+  /** a closed-set word another exercise owns (the ordered sets, the grammar
+      sequence): in the list, never in the drill */
+  park?: "set" | "grammar";
   /** on a derived word only (upgradesOf): the kana word it took over from */
   upgradeOf?: string;
   romaji: string;
@@ -74,6 +79,15 @@ export function upgradesOf(words: Word[]): Word[] {
         ]
       : [],
   );
+}
+
+/**
+ * The drill's queue: the list without its parked words, in list order. A
+ * parked word is never dealt, never due and never counted, and what is saved
+ * for it is left alone; take the mark off and it comes back as it was.
+ */
+export function queueOf(words: Word[]): Word[] {
+  return words.filter((w) => !w.park);
 }
 
 export async function loadWords(): Promise<Word[]> {

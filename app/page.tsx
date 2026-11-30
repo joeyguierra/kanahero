@@ -25,7 +25,7 @@ import {
   type Deck,
   type QueueItem,
 } from "@/lib/store";
-import { loadWords, upgradesOf, type Word } from "@/lib/words";
+import { loadWords, queueOf, upgradesOf, type Word } from "@/lib/words";
 
 type Phase = "today" | "loop" | "done" | "credits" | "menu";
 
@@ -116,15 +116,16 @@ export default function App() {
     return () => document.removeEventListener("visibilitychange", tick);
   }, []);
 
-  // the list, and the kanji upgrades derived from it: the loop looks up both,
-  // the scheduler deals new words from the list alone
+  // the list, and the kanji upgrades derived from it: the loop looks up both.
+  // The scheduler sees the queue alone: the list without its parked words.
   const { all, deck } = useMemo(() => {
     const list = words ?? [];
-    const ups = upgradesOf(list);
+    const queue = queueOf(list);
+    const ups = upgradesOf(queue);
     return {
       all: [...list, ...ups],
       deck: deckOf(
-        list.map((w) => w.write),
+        queue.map((w) => w.write),
         ups.map((w) => [w.upgradeOf!, w.write]),
       ),
     };
