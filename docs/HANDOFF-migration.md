@@ -17,7 +17,13 @@ No "pro", locks or teased UI until `decisions.md` amends it. Every number is mea
 code; build log in the spec, filled in as you go. **No feature work on a day with zero drill
 minutes; the drill comes before the build.**
 
-## 1. Where things stand (2026-12-06, 06:00 ET)
+## 1. Where things stand — updated 2026-12-06, 06:50 ET
+**Phase 1 shipped** (`a9b29f0`), restored on the phone, count gate passed, **order gate open**
+(`spec/SPEC-restore.md` §7). The learner drilled day 20 on the restored schedule. Next for this
+track: explain the order mismatch from the first post-restore export, then **Phase 2** (§3).
+The rest of this section is the state at 06:00, kept for the record.
+
+### At 06:00 ET
 - **Phase 1 is built and NOT committed or deployed.** Files: `lib/restore.ts` (new),
   `scripts/e2e-restore.mjs` (new), `docs/spec/SPEC-restore.md` (new), `lib/ledger.ts`,
   `app/time/page.tsx`, `app/time/time.module.css`, `app/page.tsx`, `scripts/e2e-time.mjs`,

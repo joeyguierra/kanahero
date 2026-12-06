@@ -1,6 +1,6 @@
 # SPEC — restore: import a ledger file, rebuild the schedule from it
 
-Status: **BUILT 2026-12-06 (agent), gates below; deploy and phone gate by the learner.**
+Status: **SHIPPED 2026-12-06** (commit `a9b29f0`, deployed, restored on the phone). Phone gate: count ✓, order ✗ — see §7.
 Phase 1 of the data migration (`decisions.md` 2026-12-04, "Data off the phone comes first").
 No server, no account, no network. Rests on no learning finding: it repairs the instrument.
 
@@ -50,3 +50,17 @@ Today's counts or `/time`'s drill column disagreeing with `results.md` for any d
   new line "storage: the browser may clear it" and came first; the click landed under the sheet's
   scrim and timed out. The sheet's clear button got `data-testid="clear"` and the test uses it.
   No behaviour change.
+
+## 7. Post-build audit (2026-12-06)
+- `npm run build && npm run e2e` passed on the Mac; committed and pushed by the learner (`a9b29f0`).
+- Phone import done ~06:25 ET; `/time` shows history from 11-15; no 12-04 row.
+- **Today `40 due · 0 new` ✓.** **Queue order ✗:** the first card was 乗る (due 12-05); the
+  agent's replay puts 分かる (due 12-04) first and 乗る 24th. `Loop.tsx` and `buildQueue` do not
+  reorder. Ruled out: Friday's rows surviving on the phone (no 12-04 row on `/time`). Not yet
+  checked: the phone's actual rows (row counts per import were not reported; stray rows already
+  on the device would change the replay), the deployed `n5.json`, the phone's local day.
+  **Next:** read the first post-restore export — compare its rows for days 1–18 with the 642
+  backup rows (any extra or missing row), and the order of today's item rows with the expected
+  queue. Amend this section with the cause.
+- The learner drilled on the restored schedule; any error is repairable by re-import/rebuild.
+

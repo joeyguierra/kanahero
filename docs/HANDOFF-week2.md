@@ -4,6 +4,21 @@ Read with `CLAUDE.md` read order. Numbers live in `results.md`; decisions in `de
 research in `research/` (02 check scheduling · 03 listening · 04 pitch · 05 sleep and timing ·
 06 daily study time). This file is only the bridge. **Last updated 2026-11-24 (day 10).**
 
+## Week 4 start — 2026-12-06 (read this block first)
+- **The app's data was restored this morning** (`HANDOFF-migration.md`, `spec/SPEC-restore.md`).
+  Days 1–18 are back on the phone; **day 19 (12-04) was drilled and is lost** — no rows, nothing
+  rebuilt; its due words were dealt again, its new words come back as new.
+- **Exports carry the full history again** (from 11-15). Log day 20 from the first post-restore
+  export; also hand that export to the migration track: the first card was 乗る where the replay
+  expected 分かる (`SPEC-restore.md` §7), and the row order of day 20 shows what was dealt.
+- Expect ~30 reviews held over to Mon/Tue and **no new words until the pile has room** (72 due
+  on 12-06 against a pile of 40).
+- Ask the learner for the `storage:` line on `/time` (kept / may clear) once; log it in
+  `results.md` day 20.
+- Ledger backups live in `1-kanahero/ledger-backups/` (outside git). Save each new export there.
+- Rulings on the database (Supabase auth, premium cloud, one account, request access) and the one
+  open question: `decisions.md` 2026-12-05. That work is a separate track; drills come first.
+
 ## Where week 1 ended
 - Drill days: 7 of 8 (day 7, 11-21, missed). Words introduced: **63** (distinct `word` values in the 11-22 ledger).
 - Day 8 drill: 30 / 30 first try, 8.8 min, **0 new words** (pile full — see Pace below).

@@ -340,6 +340,17 @@ a doctrine test, the conflict gets surfaced, not ignored.
   was freed (`decisions.md` 2026-12-04). Second loss of ledger history (first seen 11-29; `backlog.md`, short
   exports). The 12-03 export file is the only copy of 11-30 → 12-03.
 
+- **Day 20 — 2026-12-06** (week 4, Sun) · **restore before the drill** (`spec/SPEC-restore.md`,
+  commit `a9b29f0`). Learner imported the 11-27, 11-29 and 12-03 exports into the installed app
+  (~06:25 ET). `/time` shows history from 11-15; **no 12-04 row** (Friday's drill is lost; learner
+  confirmed the 12-04 export was empty, so it is treated as wiped). Today: **40 due · 0 new —
+  matches the target.** **First card was 乗る, not 分かる** as computed (乗る is 24th in the agent's
+  replay; 分かる due since 12-04). Unexplained; nothing in the loop reorders the queue. Learner
+  drilled on it (agent's call: safe — every grade is a ledger row and the schedule can be rebuilt
+  from the ledger). The `storage:` line on `/time` was not recorded.
+  - Drill: **to log from the first post-restore export** (week 4 chat). That export's row order
+    shows what was dealt; compare it with the agent's expected queue (handoff §2).
+
 ## Time per day
 <!-- added 2026-11-24 at the learner's request. All times m:ss (learner, 2026-11-26: no decimal minutes). Drill = ledger sessions summed.
      Check = pre-drill check. Morning = the nightly point's morning items. Split A = same-day
