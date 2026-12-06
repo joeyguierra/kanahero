@@ -354,3 +354,120 @@ shows it.
 **Before building:** the tag vocabulary and its source (JMdict labels proposed) · where it sits on
 S2 and S4 (design) · it edits `Loop.tsx`, so after the kanji upgrade is confirmed on the phone.
 Needed by the time the first tagged word is dealt (after position 210, about 2026-12-20).
+
+## 2026-11-30 · More closed sets, for later: pronouns and other tables
+
+**Recorded for later (learner, 2026-11-30). Nothing is decided, nothing is parked.** Come back to
+it after the weekday trial (set 1) has a result.
+
+**Where it came from.** Learner: a word like わたし should not take a drill slot in kana; what is
+worth drilling in the app is its kanji (私), and it meets grammar first. Two ways were discussed:
+1. *A parked word may also carry an upgrade mark* (`park` + `upgrade`): kana owned by the grammar
+   sheet, kanji dealt in the drill once grammar has taught the word. `SPEC-park-closed-sets.md`
+   §2.2 forbids the combination today. The app cannot see the paper sheet, so "taught" would be
+   the mark itself, added by a decision entry.
+2. *Its own closed set* (learner's preferred alternative): the set is where the kanji is written,
+   as the weekday set writes 月曜日. No new upgrade rule.
+
+**Candidate sets.** These are tables (grids), not series you recite. `research/11` already flags
+relative time (set 9) as a grid among the series; nothing there covers tables.
+
+| Group | Members (draft) | Agent's read |
+| :-- | :-- | :-- |
+| Personal pronouns | Core: わたし 私 · わたしたち · あなた · あの人 · あの方 · だれ 誰 · どなた · みなさん · じぶん 自分. Next: ぼく 僕 · おれ 俺 · かれ 彼 · かのじょ 彼女 · きみ 君 · おまえ お前 · かれら. With it: さん くん ちゃん さま | Strong: the content is register |
+| Family terms | own / someone else's: ちち / おとうさん · はは / おかあさん · あに / おにいさん · あね / おねえさん · おとうと · いもうと · そふ / おじいさん · そぼ / おばあさん · かぞく / ごかぞく… | Strong: the pairing is the content |
+| Question words | 何 だれ いつ どこ どう どれ どの どんな どうして いくら いくつ どちら | Strong: closed table; どこ どれ どちら already parked |
+| Position words | 上 下 前 後ろ 右 左 中 外 となり 近く 間 | Fair: most already in the drill |
+| Frequency scale | いつも よく ときどき あまり ぜんぜん | Fair: small, has an order |
+| Colours | あか / あかい · あお / あおい · しろ / しろい · くろ / くろい · きいろ · ちゃいろ | Fair |
+| Verb pairs | 入る / 入れる · 出る / 出す · 開く / 開ける … | A recorded mix-up, but N4 grammar: later |
+| Giving and receiving | あげる もらう くれる | Three verbs: leave to the grammar sheet |
+
+**Proposed test for admitting a table (agent's, not ruled):** only when a meaning-only prompt
+cannot carry what matters (register; whose family). By it: pronouns and family terms in, question
+words close, the rest wait.
+
+**To weigh when this is picked up.**
+- 13 sets already take about three months under the three-tries rule; six more tables make it
+  about five, and each takes words out of the drill.
+- わたし and じぶん carry `upgrade` marks. The app derives 私 and 自分 from the queue, so parking the
+  kana removes the kanji item, even one already being written.
+- The parking decision (`decisions.md` 2026-11-29) names わたし and あなた as staying in the queue;
+  picking this up amends that line.
+
+## 2026-11-30 · Time history on /time, and a database for the record
+
+**Asked for (learner, 2026-11-30):** a view on `/time` for times beyond the current week; and,
+from the same case, "a good case to start implementing database". Logged, not specced. What kind
+of database was not said.
+
+**Already there:**
+- `/time` has no week filter. Totals, chart and table cover every day `kanahero-ledger` holds
+  (`lib/time.ts` `aggregate`); the chart scrolls left for older days.
+- The record lives in two browser stores on one phone: `localStorage` (`kanahero:v7`, the
+  schedule) and IndexedDB (`kanahero-ledger`, every grade, session and typed time). Export is a
+  file the learner makes by hand. There is no import.
+- The 11-29 and 11-30 exports held only that day's rows; earlier exports held the whole ledger
+  (`results.md`, day 14). Not confirmed on the phone: whether `/time` still lists days before
+  11-29. No code deletes or filters ledger rows (read 2026-11-30), so if they are gone, the
+  browser's storage was cleared or the app is being opened from a different context.
+
+**Why a database comes up here.** The ledger is the data source for `results.md`, and a browser
+can drop it without notice. A history view is only as long as what the phone still holds.
+
+**Candidate pieces, smallest first (agent's, not ruled):**
+1. *Import an export file.* A button on `/time` reads a `kanahero-ledger-<day>.json` and adds the
+   rows the phone does not have (match on type + day + `ts` / `startTs`). Restores the history if
+   an export from 11-28 or earlier still exists, and is the restore path if it happens again. No
+   server.
+2. *Range control on `/time`.* `‹ WEEK n ›` and `ALL` above the totals; totals, chart, table and
+   the untimed count follow it. Weeks start Sunday, as `results.md` counts them. One pure
+   function in `lib/time.ts`, cases in `e2e-time.mjs`.
+3. *A database off the phone.* The ledger and the schedule kept somewhere the browser cannot
+   clear, readable from more than one device.
+
+**Open before building:**
+- **Piece 3 breaks standing constraints** (`BRIEF-study-time-dashboard.md` §8: offline, $0
+  runtime, no server, no account, no sync; local by default). It needs a decision entry that
+  amends them, not a spec alone. To settle there: which database and what it costs · who can read
+  it (the creator only, or every user, which means accounts) · what happens offline and on
+  conflict (the ledger is append-only, the schedule blob is not) · whether the phone or the
+  database is the source of truth.
+- Whether pieces 1 and 2 are enough without 3. Import plus a regular export covers loss; it does
+  not cover a second device.
+- Piece 2 against the treadmill guard (brief §6: no comparison with last week, no averages as a
+  score). Stepping one week at a time stays inside it; two weeks side by side or a delta does not.
+- Find the cause of the short exports first. If the storage is being cleared, the schedule in
+  `localStorage` is at the same risk as the ledger.
+
+**Falsified by:** after an import, the drill column on `/time` disagreeing with `results.md` →
+Time per day for any day it restores.
+
+## 2026-12-04 · Words that start together come back together (cohorts), in the same order
+
+**Noticed by:** the learner, day 19: "the same words come back together."
+
+**Confirmed, not coincidence.** `lib/schedule.ts` is deterministic. A deal's new words (up to 10,
+list order) are all graded on one day, so they all get the same `due`; the ladder is fixed
+(`LADDER_DAYS` 1·3·7·14·30, no jitter), so they stay on the same day at every step. `deal()` sorts
+due words by due day, then list order, and `buildQueue` keeps that order; `shuffle()` in
+`lib/session.ts` exists but nothing calls it. So a cohort returns on the same days **and in the
+same sequence**. A miss doesn't free a word: it goes to rung 1 and joins whichever cohort is due
+the next day. Simulated 2026-12-04 (40 words, 10/day, one miss): w01–w10 on days 1, 2, 5, 12;
+the missed w03 moved over to w11–w20 and travels with them from then on.
+
+**Why it might matter (hypothesis, no finding yet).** The worry is not that words get linked to
+each other; it is the *fixed order*: the word before can become the cue (serial cueing, the same
+thing `research/11-ordered-sets.md` uses on purpose for days of the week). The JLPT gives words
+one at a time with no neighbour. Against shuffling: `00-survey.md` #4 (Brunmair & Richter 2019,
+words g = −0.39), but that is about mixing categories, not about order within a review.
+Not research-backed either way yet.
+
+**Measurement first.** On the paper check, write one cohort's 3- or 7-day words in a shuffled
+order (and spread among other words) and compare with the same words in list order on the drill.
+Falsified as a problem if shuffled-order accuracy is no lower over two cohorts.
+
+**If it is a problem, the smallest fix.** Shuffle the *due* part of the queue after `deal()` cuts
+it (rule 1's oldest-first order decides what gets held, not what is shown). New words stay in list
+order (rule 9). Optional later: ±1-day jitter on rungs 3+ to split cohorts; that changes the ladder
+and needs its own decision.

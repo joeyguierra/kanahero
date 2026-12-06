@@ -287,6 +287,59 @@ a doctrine test, the conflict gets surfaced, not ignored.
   - Export again held only the day's rows (3 time rows, 43 items, 1 session).
   - /time rows in the export: check 10:49 · morning 6:03 · set 5:20.
 
+- **Day 16 — 2026-12-01** (week 3, Tue) · 1 session (08:06:14–08:14:09), after the day-16 check,
+  morning items and set practice 3 · due 9 · fresh 11 (10 new + 1 upgrade) · up 1 · done 24 ·
+  missed 4 · **7:54**
+  - **Closed-set parking is live** (commit `87447e9`): yesterday's あれ 一人 万 百 did not return and no
+    number or demonstrative was dealt. The 9 due were yesterday's other six new words and the three
+    upgrades, on their first return.
+  - **Writing recall, due words, first try: 6 / 9.** ✓ 分かる いつ かえる コーヒー すき (47.0 s) いちばん ·
+    ✗ 乗る (2 attempts) · 私 (2) · 学校 (2). 乗る and 私 were ✓ in the morning check (reading + meaning) —
+    reading held, writing did not.
+  - **Upgrades on their first return: 1 / 3** (分かる ✓; 乗る, 私 ✗ then ✓). Ordinary new kanji on first
+    return: 学校 ✗ then ✓ (the other three are parked).
+  - **New words, first try (study trial): 10 / 10.** いっしょ まつ 下 いや 大きい トイレ おく 小さい あげる
+    おもしろい. New kanji: 下 大きい 小さい. **Words introduced to date: 119.**
+  - **Upgrade 4: 暗い (from くらい) ✗ then ✓** (2 attempts, 30 s each). Upgrades to date: first try
+    2 / 4; attempts 1 · 1 · 3 · 2.
+  - All 24 attempts: 20 ✓ / 4 ✗. Median 16.6 s (d15: 13.7; a pile of young and new words).
+  - The export held 11-30 and 12-01 rows (history now accumulates from 11-30; nothing earlier).
+    /time rows: 11-30 night 28:00 · 12-01 check 6:09 · morning 6:37 · set 5:19.
+
+- **Day 17 — 2026-12-02** (week 3, Wed) · 1 session (08:50:21–09:02:32), after the day-17 check,
+  morning items and set practice 4 · due 22 · fresh 10 · up 0 · done 38 · missed 6 · **12:10**
+  - **Writing recall, due words, first try: 21 / 22.** ✗ おく (2 attempts). ✓ on first try for all
+    of yesterday's misses: 乗る (36.8 s) · 私 · 学校 (25.7 s) · 暗い (39.3 s).
+    Check / drill split the other way round today: 下 いや 小さい 暗い were ✗ in the morning check and
+    ✓ in writing ~2 h later — after the check's correction, so not independent.
+  - **New words, first try (study trial): 8 / 10.** ✓ はやい お金 たいへん バター 目 いろいろ おわる こども ·
+    ✗ 会う (3 attempts: ✗ ✗ ✓) · ✗ 安い (4 attempts: ✗ ✗ ✗ ✓). New kanji: お金 目 会う 安い.
+    **Words introduced to date: 129.**
+  - No upgrade today (up 0). Upgrades on their second return: 乗る 私 暗い all ✓ first try.
+  - All 38 attempts: 32 ✓ / 6 ✗. Median 16.5 s (d16: 16.6).
+  - /time rows in the export: 12-01 night 15:28 · 12-02 check 12:53 · morning 5:39 · set 5:01.
+    Export holds 11-30 → 12-02.
+
+- **Day 18 — 2026-12-03** (week 3, Thu) · 1 session (09:58:02–10:12:21), after the day-18 check,
+  morning items and set practice 5 · due 14 · fresh 10 · up 0 · done 32 · missed 8 · **14:18**
+  - **Writing recall, due words, first try: 13 / 14.** ✗ 安い (2 attempts; blank in the morning
+    check, 4 attempts on d17). ✓ 会う (37.4 s) · 時間 (78.9 s — the slowest single write logged) ·
+    目 いろいろ (both blank in the morning check, ✓ in writing after its correction).
+  - **New words, first try (study trial): 7 / 10.** ✓ テスト わるい 手 しごと かわいい かかる おなじ ·
+    ✗ 車 (2 attempts) · ✗ 会社 (3) · ✗ 読む (5: ✗ ✗ ✗ ✗ ✓ — the most attempts on one word so far).
+    New kanji: 車 手 読む 会社 (1 / 4 first try). **Words introduced to date: 139.**
+  - New kanji on the study trial, four batches: d15 3 / 4 · d16 3 / 3 · d17 2 / 4 · d18 1 / 4.
+  - All 32 attempts: 24 ✓ / 8 ✗. Median 20.5 s (d17: 16.5; slowest since d10).
+  - /time rows in the export: 12-02 night 21:54 · 12-03 check 13:59 · morning 9:46 · set 4:40.
+
+- **Day 19 — 2026-12-04** (week 3, Fri) · **drill not logged: the export sent at 23:25 had
+  `"rows": []`** — no items, no session, no time rows, and none of the 11-30 → 12-03 history that
+  the 12-03 export carried. Whether a drill was done, and whether the schedule state survived, is
+  not known at this entry. **Learner, 23:30: Today shows a fresh start — the schedule state is
+  gone too.** Cause as he saw it: phone storage full, export failed, then exported empty once space
+  was freed (`decisions.md` 2026-12-04). Second loss of ledger history (first seen 11-29; `backlog.md`, short
+  exports). The 12-03 export file is the only copy of 11-30 → 12-03.
+
 ## Time per day
 <!-- added 2026-11-24 at the learner's request. All times m:ss (learner, 2026-11-26: no decimal minutes). Drill = ledger sessions summed.
      Check = pre-drill check. Morning = the nightly point's morning items. Split A = same-day
@@ -308,7 +361,11 @@ a doctrine test, the conflict gets surfaced, not ignored.
 | 13 | 11-27 | 9:37 | 3:26 | 8:18 | — (split ended) | 15:00 | | **36:21** |
 | — | 11-28 | rest | | | | | | |
 | 14 | 11-29 | 13:36 | none (rest night) | 10:26 | — | 32:00 | 3:33 (set 1, practice 1) | **59:35** |
-| 15 | 11-30 | 10:49 | 6:03 | 12:27 | — | | 5:20 (set 1, practice 2) | **34:39** (before the night sheet) |
+| 15 | 11-30 | 10:49 | 6:03 | 12:27 | — | 28:00 | 5:20 (set 1, practice 2) | **62:39** |
+| 16 | 12-01 | 6:09 | 6:37 | 7:54 | — | 15:28 | 5:19 (set 1, practice 3) | **41:27** |
+| 17 | 12-02 | 12:53 | 5:39 | 12:10 | — | 21:54 | 5:01 (set 1, practice 4) | **57:37** |
+| 18 | 12-03 | 13:59 | 9:46 | 14:18 | — | skipped | 4:40 (set 1, practice 5; computed from a 28:25 total) | **42:43** |
+| 19 | 12-04 | 12:42 | none (night 10 skipped) | not known (empty export) | — | skipped | 2:49 (set 2, practice 1) | **15:31** (measured parts) |
 
 - Checks before day 8 were untimed; the grammar/listening baseline (day 9) is a one-off and not in
   the table. From night 2 on, time the night sheet and the split A check.
@@ -624,6 +681,148 @@ a doctrine test, the conflict gets surfaced, not ignored.
   - The cap overflow of 11-29 / 11-30 was the rest day's pile-up; the next four checks are 3–15
     words plus new ones.
 
+- **2026-12-01 (day 16, before drilling) — pre-drill check, 16 words, paper (photo)**
+  - **Time: 6:09 for 16 words (≈ 23 s / word).** Morning items timed separately: 6:37.
+  - **Part 1 — first check of day-15 new words (10): 8 / 10 (learner's grade).** Kana 6 / 6: あれ "that thing
+    over there" · いつ when · かえる "go home / finish" (go home ✓; "finish" is not a meaning) ·
+    コーヒー · すき like · いちばん number one / best. Kanji: 百 ひゃく hundred ✓ ·
+    **✗ 学校 → がこう** (がっこう; small っ missing after a crossed-out first try; meaning school ✓;
+    learner: a miss) · **½ 一人** — reading written with a wrong first kana (reads like は with a mark; ひとり), meaning
+    "1 person" ✓; learner: a slip, scores ½ **[slip]** · **½ 万** — "10 thousand" ✓, no reading written (まん); learner: "wasn't sure but I did voice it
+    out" — scores ½.
+  - **Part 2 — first check of the kanji upgrades: 3 / 3.** 乗る のる to ride · 分かる わかる to
+    understand · 私 わたし I / me. The kana のる わかる わたし leave the check queue from today.
+  - **Part 3 — ✓ on 11-30 after a miss, 1-day gap: 3 / 3.** よく often · とる to take · もう already.
+  - **Total 14 / 16 (learner's grade: 13 + ½ 一人 + ½ 万; 学校 ✗).** Both ½ words return on 12-02 like
+    every first-check word; counted as not yet ✓ on the ladder.
+  - Learner, 2026-12-01: "I'm weak on forms" — will do a separate review of the form rules in
+    another chat. **Not done on 12-01; moved to Sun 12-06, before week 4** (learner, 12-01 evening), so nights
+    8–11 run without it. To log when done: date, minutes, what was covered.
+  - Next checks: **12-02:** あれ いつ かえる コーヒー すき いちばん 百 一人 万 学校 乗る 分かる 私 (first ✓ or ✗,
+    1 day either way) + 出す 六 上 多い ぜんぶ また あそこ カレー だれ + 前 話 みんな パーティー おいしい 五 +
+    day-16 new words (いっしょ まつ 下 いや 大きい トイレ おく 小さい あげる おもしろい) + 暗い (upgrade,
+    first check; くらい then leaves the queue) = 39. **12-03:** 入れる けっこう 書く 入る つとめる 後 どこ + 高い 八 あまり. **12-04:**
+    おととい 買う あの 言う 出る + よく とる もう. 12-05 rest. 12-06 → 飲む 聞く 四 クラス ゆうめい だいじょうぶ.
+    12-07 → the 17 words of 11-30 Parts 3–4. 12-11 → 何 見る 人 一 今 食べる 新しい. 12-13 → the 11-29
+    Part-5 words less のる わかる (17). 12-14 → 三 + the 11-30 Part-5 words less わたし (15).
+
+- **2026-12-02 (day 17, before drilling) — pre-drill check, 39 words, paper (photo)**
+  - **Time: 12:53 for 39 words (≈ 20 s / word).** Morning items timed separately: 5:39.
+  - **Part 1 — first check of day-16 new words (10): 7 / 10.** Kana 6 / 7: いっしょ together · まつ to
+    wait · トイレ · おく to put down · あげる to give · おもしろい interesting ✓ · **✗ いや blank**
+    (unpleasant). Kanji 1 / 3: 大きい おおきい big ✓ · **✗ 下** — reading "?" (した), meaning below ✓ ·
+    **✗ 小さい → ちさい** (ちいさい; い dropped), meaning small ✓.
+  - **Part 2 — first check of the upgrade 暗い: 0 / 1.** Blank on reading and meaning (くらい, dark).
+    The kana くらい was ✓ "dark" on 11-30. くらい leaves the check queue; 暗い carries on.
+  - **Part 3 — day-15 batch, second check (13): 13 / 13 (learner's grade, 2 slips).** ✓ 学校 がっこう (✗ yesterday) ·
+    万 まん (½ yesterday) · 百 ひゃく · あれ · いつ · かえる "go home" · コーヒー · すき · いちばん · 乗る のる ·
+    私 わたし. 一人 ✓ **[slip]** — written **ひとつ** (ひとり; "1 person" ✓); learner: a slip, counted. Second day
+    running the reading came out wrong on paper (12-01: wrong first kana, ½). 分かる ✓ **[slip]** —
+    "to understand", reading not written; learner: a slip, counted.
+  - **Part 4 — 3-day and 7-day words: 15 / 15.** 出す だす · 六 ろく · 上 うえ · 多い おおい · ぜんぶ · また ·
+    あそこ · カレー · だれ · 前 まえ · 話 はなし · みんな · パーティー · おいしい · 五 ご.
+  - **Total 35 / 39 (2 slips).** Slips per check: 11-29 1 · 12-01 1 · 12-02 2.
+  - Length sounds dropped in writing again: ちいさい → ちさい (with ゆめい, よび, ゆべ, す(い)ようび, がこう).
+  - Next checks: **12-03:** 入れる けっこう 書く 入る つとめる 後 どこ + 高い 八 あまり + いっしょ まつ 大きい
+    トイレ おく あげる おもしろい (first ✓) + 下 いや 小さい 暗い (✗) + 学校 万 一人 (first full ✓) +
+    day-17 new words (はやい お金 たいへん バター 目 いろいろ 会う おわる 安い こども) = 34. **12-04:** おととい 買う あの 言う 出る + よく とる もう. 12-05 rest. **12-06:** 飲む 聞く
+    四 クラス ゆうめい だいじょうぶ + あれ いつ かえる コーヒー すき いちばん 百 乗る 私 (✓✓, slid from 12-05) +
+    分かる. 12-07 → the 17 words of 11-30 Parts 3–4. **12-09:** 出す 六 上 多い ぜんぶ また あそこ
+    カレー だれ. 12-11 → 何 見る 人 一 今 食べる 新しい. 12-13 → 11-29 Part-5 words less のる わかる (17).
+    12-14 → 三 + 11-30 Part-5 words less わたし くらい (14). **12-16:** 前 話 みんな パーティー おいしい 五.
+
+- **2026-12-03 (day 18, before drilling) — pre-drill check, 34 words, paper (photo)**
+  - **Time: 13:59 for 34 words (≈ 25 s / word — slowest yet).** Morning items timed separately: 9:46.
+  - **Part 1 — first check of day-17 new words (10): 6 / 10.** Kana 5 / 6: はやい "early" · たいへん
+    "tough / hard" · バター · おわる finish · こども child ✓ · **✗ いろいろ blank** (various).
+    Kanji 1 / 4: お金 おかね money ✓ · **✗ 目 blank** (め, eye) · **✗ 会う blank** (あう, to meet) ·
+    **✗ 安い blank** (やすい, cheap). 会う and 安い were also the two drill misses (3 and 4 attempts).
+  - **First checks of new words, three days running: 8 / 10 → 7 / 10 → 6 / 10** (d15, d16, d17
+    batches); new kanji 1 / 4 (+ 2 halves) → 1 / 3 → 1 / 4.
+    In range of earlier first checks (9/10 · 7/10 · 5/8 · 3/5 · 8/10): not a decline that can be read
+    yet. The written line is `research/06` → Falsifiers: under ~60% **for a week** (agent's
+    reasoning there, no study behind it). The agent's "6 / 10 tomorrow → cap spec" of 12-03 is
+    withdrawn; "new words only while first checks hold" was never a decision (research/06 proposal).
+  - **Part 2 — missed on 12-02: 2 / 4.** 下 した "down" ✓ · いや unpleasant ✓ · **✗ 小さい → ちさい**
+    again (ちいさい; meaning ✓) · **✗ 暗い blank** again (second blank on the upgrade).
+  - **Part 3 — first ✓ on 12-02, 1-day gap: 7 / 7 (1 slip).** いっしょ · まつ · トイレ · おく · あげる ·
+    おもしろい ✓ · 大きい ✓ **[slip]** — "big", reading not written (おおきい; written on 12-02); learner: a slip,
+    counted.
+  - **Part 4 — 学校 万 一人, after their first full ✓: 3 / 3.** 学校 がっこう · 万 まん · 一人 **ひとり**
+    (reading right on paper for the first time).
+  - **Part 5 — 3-day and 7-day words: 10 / 10.** 入れる いれる · けっこう fine · 書く かく · 入る はいる ·
+    つとめる · 後 あと later · どこ · 高い たかい · 八 はち (a stray mark after ち in the photo) · あまり.
+  - **Total 28 / 34 (1 slip).** The learner headed the page 木曜日, unprompted and correct.
+  - Next checks: **12-04:** おととい 買う あの 言う 出る + よく とる もう + はやい お金 たいへん バター おわる
+    こども 下 いや (first ✓) + 目 いろいろ 会う 安い 小さい 暗い (✗) + day-18 new words
+    (車 テスト わるい 手 しごと 読む かわいい かかる 会社 おなじ) = 30. 12-05 rest.
+    **12-06:** 飲む 聞く 四 クラス ゆうめい だいじょうぶ + あれ いつ かえる コーヒー すき いちばん 百 乗る 私 分かる +
+    いっしょ まつ トイレ おく あげる おもしろい 大きい + 学校 万 一人 (26) + what slides from 12-05.
+    12-07 → the 17 words of 11-30 Parts 3–4. 12-09 → 出す 六 上 多い ぜんぶ また あそこ カレー だれ.
+    **12-10:** 高い 八 あまり. 12-11 → 何 見る 人 一 今 食べる 新しい. 12-13 · 12-14 · 12-16 as before.
+    **12-17:** 入れる けっこう 書く 入る つとめる 後 どこ (14-day gap).
+
+- **2026-12-04 (day 19, before drilling) — pre-drill check, 32 words, paper (photo)**
+  - **Time: 12:42 for 32 words (≈ 24 s / word).** No morning items (night 10 skipped). Four words
+    (目 いろいろ 会う 小さい) were left out of the first pass (11:02) and answered at the end; the
+    learner's numbers differ from the list, scored by word.
+  - **Part 1 — first check of day-18 new words (10): 8 / 10.** Kana 5 / 6: テスト · わるい bad · しごと
+    work / job · かわいい cute · おなじ same ✓ · **✗ かかる blank** (to take time or money).
+    Kanji 3 / 4: 車 くるま car · 手 て hand · 会社 かいしゃ company (after a crossed-out try) ✓ ·
+    **✗ 読む blank** (よむ, to read; 5 attempts in the d18 drill).
+    First checks, four days: 8 → 7 → 6 → 8 of 10; new kanji 1/4 · 1/3 · 1/4 · 3/4.
+  - **Part 2 — missed on 12-03: 3 / 6.** いろいろ various ✓ · 会う あう to meet ✓ · 安い やすい cheap ✓ ·
+    **✗ 目 blank** (め, eye — second blank) · **✗ 小さい → ちさい** (ちいさい; third time, the same
+    spelling each day; meaning ✓) · **✗ 暗い blank** (くらい, dark — third blank on the upgrade; ✓ in
+    writing on 12-02).
+  - **Part 3 — first ✓ on 12-03, 1-day gap: 8 / 8.** はやい early · お金 おかね · たいへん hard · バター ·
+    おわる finish · こども · 下 した down · いや unpleasant.
+  - **Part 4 — 3-day and 7-day words: 7 / 8.** おととい "the day before yesterday" (exact this time) ·
+    買う かう · あの · 言う いう · 出る でる to exit · よく often · もう already ✓ ·
+    **✗ とる blank** (to take — fourth blank: d8, d13, d14, d19; ✓ on 11-30 and 12-01).
+  - **Total 26 / 32.** Page headed 金曜日 (correct).
+  - Leech watch: とる (4 blanks in 6 checks) · 暗い (0 / 3) · 小さい (reading 0 / 3, same error) ·
+    目 (0 / 2).
+  - Next checks: 12-05 rest. **12-06:** 飲む 聞く 四 クラス ゆうめい だいじょうぶ + あれ いつ かえる コーヒー すき
+    いちばん 百 乗る 私 分かる + いっしょ まつ トイレ おく あげる おもしろい 大きい + 学校 万 一人 (26) +
+    車 テスト わるい 手 しごと かわいい 会社 おなじ + いろいろ 会う 安い (first ✓, slid from 12-05: 11) +
+    読む かかる 目 小さい 暗い とる (✗: 6) + day-19 new words (first check after the 2-day rest gap)
+    = 43 + new → **over the cap of 40: oldest due first, the rest slide to 12-07.**
+    **12-07:** the 17 words of 11-30 Parts 3–4 + はやい お金 たいへん バター おわる こども 下 いや.
+    12-09 → 出す 六 上 多い ぜんぶ また あそこ カレー だれ. 12-10 → 高い 八 あまり. **12-11:** 何 見る 人 一 今
+    食べる 新しい + よく もう. 12-13 · 12-14 · 12-16 · 12-17 as before. **12-18:** おととい 買う あの 言う 出る.
+
+- **2026-12-06 (day 20, week 4 day 1, before drilling) — pre-drill check, 40 words, paper (photo)**
+  - **Time: 13:33 for 40 words (≈ 20 s / word).** No morning items (night 11 skipped). Learner is
+    in Southeast Asia: Sat 12-05 was the rest day, this is Sunday morning local time.
+  - Built at the cap of 40 from 43 due: 学校 万 一人 slid to 12-07 (agent's tie-break: the most
+    recently scheduled of the due words). **Day-19 new words: unknown** — the day-19 drill was
+    never logged and the learner cannot list them from memory (12-06); none are in this check.
+  - **Part 1 — missed on 12-04: 5½ / 6.** かかる "to take (time, money, etc)" ✓ ·
+    目 め eye ✓ (first ✓ after 2 blanks) · **小さい ちいさい** small ✓ (first right spelling after
+    ちさい three days running; one crossed-out start) · 暗い くらい dark ✓ (first ✓ after 3 blanks) ·
+    とる to take ✓ · **½ 読む** — "to read" ✓, reading not written (よむ); learner: scores ½. Blank on 12-04.
+  - **Part 2 — first ✓ on 12-04, 2-day gap (rest day): 11 / 11.** 車 くるま · テスト · わるい bad ·
+    手 て · しごと work · かわいい cute · 会社 かいしゃ · おなじ same · いろいろ various · 会う あう ·
+    安い やすい.
+  - **Part 3 — ✓✓, slid from 12-05: 10 / 10.** あれ "that… over there" · いつ · かえる to go home ·
+    コーヒー · すき · いちばん best / #1 · 百 ひゃく · 乗る のる · 私 わたし · 分かる わかる (reading
+    written this time).
+  - **Part 4 — 3-day and 7-day words: 13 / 13 (1 slip).** いっしょ · まつ · トイレ · おく to put down ·
+    あげる · おもしろい funny / interesting · 大きい おおきい (reading written) · 飲む のむ · 四 よん ·
+    クラス · ゆうめい · だいじょうぶ "all good" ✓ · 聞く ✓ **[slip]** — "to listen", reading not written (きく); learner: a slip, counted.
+  - **Total 39.5 / 40 (learner's grade, 1 slip):** 38 with full answers + ½ 読む + 聞く as a slip.
+    読む counts as not yet ✓ on the ladder and returns on 12-07.
+  - Leech watch after today: とる ✓ · 暗い ✓ · 小さい ✓ · 目 ✓ — all four right in one check.
+  - Page headed 12/4 日曜日 (the weekday is right; the date is 12-06).
+  - Next checks (agent's reading of the ladder): **12-07:** the 17 words
+    of 11-30 Parts 3–4 + はやい お金 たいへん バター おわる こども 下 いや + かかる 目 小さい 暗い とる
+    (first ✓) + 読む (½) + 学校 万 一人 (slid) = 34. **12-09:** 出す 六 上 多い ぜんぶ また あそこ カレー だれ + 車 テスト
+    わるい 手 しごと かわいい 会社 おなじ いろいろ 会う 安い. 12-10 → 高い 八 あまり. 12-11 → 何 見る 人 一 今
+    食べる 新しい + よく もう. 12-12 rest. **12-13:** as before + あれ いつ かえる コーヒー すき いちばん 百 乗る
+    私 分かる + いっしょ まつ トイレ おく あげる おもしろい 大きい. 12-14 · 12-16 · 12-17 · 12-18 as before.
+    **12-20:** 飲む 聞く 四 クラス ゆうめい だいじょうぶ (14-day gap).
+
 ## Experiments
 - **Split: same-day reading check, from 2026-11-17** (`decisions.md`, same date)
   - Each day's new kanji words split in pairs (matched by type), one of each pair to A, one to B.
@@ -849,6 +1048,134 @@ a doctrine test, the conflict gets surfaced, not ignored.
     **Point (へ / で) 2 / 2 · form 0 / 1 · review 0 / 1 · total 1.5 / 4.**
     Long vowel dropped in writing, third word: ゆうめい → ゆめい · ようび → よび · ゆうべ → ゆべ.
 
+- **Night 7 — 2026-11-30 (Mon), evening · point: Minna L5 と (with a person) · だれと.** A 3 · B 4 · C 4 ·
+  D 8 (て-form 4, same two groups + polite 4) · E 5 = 24 items. Paper, photo, **self-graded in red:
+  17 / 21**, model-checked (agrees). **Time 28:00** (night 6: 32:00).
+  Words: drill words 1–99; none of day 15's new words (あれ いつ 一人 かえる 万 コーヒー すき 百 いちばん
+  学校); わたし のる in kana (私 乗る 分かる were new items today); 聞く 出る out of D; no sealed sentence.
+  いつ (also Minna L5) held back as a same-day new word.
+  - **B, JP → EN: 3 / 4.** ✓ 4 あの人は先生とここへ来ました · 5 わたしはみんなとバスで行きます ("going to
+    ride the bus with everybody") · 7 わたしはその人と行きません ("that person" — その ✓).
+    ✗ 6 先生はだれとクラスへ来ましたか → "Who **is** the sensei **coming** to class with?" (past read as
+    present; と and 来る ✓).
+  - **C, EN → JP: 4 / 4.** みんなと来ました · だれと行きますか · 先生はあの人とパーティーへ行きました ·
+    先生とバスで来ませんでした. と placed right in all 8 uses (B + C).
+  - **D, て-form: 2 / 4.** ✓ 買って (night 6: 買うって) · 食べて. ✗ のる → **のて** · ✗ とる → **とて**
+    (targets のって, とって). The last kana is now removed (night 6 kept it); on る-ending verbs of
+    the って group the small っ is missing — treated like drop-る verbs.
+  - **D, polite: 4 / 4.** つけました · 入れませんでした (ending rewritten once on paper) · いませんでした ·
+    つとめました. First night with every drop-る polite form right (night 6: 0 / 3 on the same three
+    verbs; night 5: り added on つける, 入れる).
+  - **E, mixed review: 4 / 5.** ✓ 20 の: あの人はわたしの先生です → "That person over there is my teacher"
+    (の read the right way round; reversed this morning) · ✓ 21 も: 先生もパーティーへ来ます ·
+    ✗ 22 それ: "That one (near you) is the teacher's bus" → **そのは**先生のバスです (target それは) ·
+    ✓ 23 その: そのカメラは高いですか → "Is that camera expensive?" · ✓ 24 あそこ: バスはあそこです.
+  - **これ / それ standing alone: missed three times running** — 11-27 morning (この + noun used),
+    night 6 item 23 (この + noun used), tonight (その used as a pronoun). この / その before a noun: ✓
+    tonight (7, 23) and in both checks.
+  - **E schedule after tonight:** の / も ✓ → 12-03 · これ / それ · この / その / あの ✗ → 12-01 (2 items) ·
+    ここ / そこ / あそこ / どこ ✓✓ → 12-07 · へ / で → 12-03 · に, です / じゃありません / か → 12-06 ·
+    と: morning items 12-01.
+
+  - **Night 7 morning items (2026-12-01, after the d16 check, cold, handwritten). Time 6:37.**
+    ✓ 25 わたしはおとといみんなとここへ来ました → "I came here with everybody the day before yesterday"
+    (learner copied わたし as 私) · ✓ 26 The teacher isn't going with that person over there →
+    先生はあの人と行きません · ✗ 27 つくる → て-form → **つくて** (つくって; third る-ending verb without
+    the small っ: のて, とて, つくて) · ✓ 28 (review, それ alone) That one (near you) is a new bus →
+    **それは新しいバスです** — first それ standing alone produced right, after three misses.
+    **Point (と) 2 / 2 · form 0 / 1 · review 1 / 1 · total 3 / 4.**
+    E schedule: と ✓ → 12-04. これ / それ: morning ✓; the two night items set for 12-01 still run.
+
+- **Night 8 — 2026-12-01 (Tue), evening · point: Minna L5 いつ (when).** A 3 · B 4 · C 4 · D 8 (て-form 6,
+  same two groups + polite 2) · E 2 = 21 items. Paper, photo, **self-graded in red: 12 / 18**,
+  model-checked (agrees). **Time 15:28** (night 7, 24 items: 28:00).
+  Words: drill words up to day 15's batch (first check done that morning: いつ かえる 学校 コーヒー 私);
+  none of day 16's new words or 暗い; 聞く 出る out of D; no sealed sentence.
+  **No forms review happened today** (learner: moved to Sun 12-06, before week 4, so week 3 runs
+  unchanged).
+  - **B, JP → EN: 2 / 4.** ✓ 4 みんなはいつかえりますか · 5 あの人はいつここへ来ましたか.
+    ✗ 6 いつバスで行きますか → "When is the bus going?" (by bus; で read as the subject) ·
+    ✗ 7 いつ先生とパーティーへ行きますか → "When is the teacher going to the party?" (with the teacher;
+    と read as the subject). いつ = "when" in all four. Both misses are the two sentences with **no
+    は topic**: the noun before で / と was taken as the doer.
+  - **C, EN → JP: 2 / 4.** ✓ 8 いつ来ましたか · 9 先生はいつかえりますか (first start いつ先生 crossed out).
+    ✗ 10 When did everyone go to school? → みんなは学校へ行きましたか (**いつ left out**) ·
+    ✗ 11 I went last night → 私はゆうべ**へ**行きました (へ added after a time word; ゆうべ spelled with
+    う this time).
+  - First night the new point was not at ceiling (nights 1–7: 8 / 8 or 7 / 8 on the point).
+  - **D, て-form: 4 / 6.** ✓ とって · つくって · 言って · のって (the three る-ending verbs that lacked っ on
+    night 7 and this morning). ✗ 入れる → **入れって** · ✗ いる → **いって** (targets 入れて, いて).
+    Night 7: て on everything ending in る; tonight: って on everything ending in る. Non-drop る
+    3 / 3, drop-る 0 / 2 — the reverse of night 7 (drop-る 1 / 1, non-drop 0 / 2). The open gap is
+    telling the two kinds of る verb apart, not either ending.
+  - **D, polite: 2 / 2.** 入れました · もちませんでした. Polite forms 6 / 6 over two nights.
+  - **E, mixed review: 2 / 2.** これはおいしいです · そのコーヒーは高いです. これ alone and その + noun both
+    produced right; with this morning's それ item, three in a row.
+  - **E schedule after tonight:** これ / それ · この / その / あの ✓ → 12-04 · の / も, へ / で → 12-03 ·
+    と → 12-04 · に, です / じゃありません / か → 12-06 · ここ / そこ / あそこ / どこ → 12-07 ·
+    いつ: morning items 12-02.
+
+  - **Night 8 morning items (2026-12-02, after the d17 check, cold, handwritten). Time 5:39.**
+    ½ 25 先生はいつ学校へ来ますか → "When is the teacher **going** to school?" (いつ ✓; 来る read as
+    go — the 来る / 行く mix-up, ✓ on 11-30 and 12-01) · ✓ 26 When did that person go home? →
+    あの人はいつかえりましたか · ✓ 27 つとめる → て-form → **つとめて** (drop-る ✓; night 8 had 入れって,
+    いって) · ✓ 28 (review, で with no topic) おとといバスで学校へ行きました → "**The other day** I went
+    to school by bus" (で ✓ and the unsaid "I" ✓ — the night-8 error; おととい written loosely as
+    "the other day" — learner: knew it, American usage, counts it **[slip]**).
+    **Point (いつ) 2 / 2 · form 1 / 1 · review (で) ✓ · total 3.5 / 4** (the half is 来る read as go).
+    E schedule: いつ ✓ → 12-06 (12-05 is rest). **Correction to the night-8 schedule:** items 6 and 7
+    that night misread で and と, so へ / で and と count as ✗ → due 12-02 night, 2 items each (not
+    12-03 / 12-04 as first logged).
+
+- **Night 9 — 2026-12-02 (Wed), evening (finished ~02:25 on 12-03 by the clock) · point: Minna L6 を
+  (object) · 何を.** A 3 · B 4 · C 4 · D 8 (て-form 6 + polite 2) · E 4 = 23 items. Paper, photo,
+  **self-graded in red: 15 / 20**, model-checked (agrees). **Time 21:54.**
+  Words: drill words up to day 16's batch (あげる まつ free for D); none of day 17's new words; 聞く 出る
+  out of D; the two sealed を sentences (パン…食べます, 何…見ますか) not used.
+  - **B, JP → EN: 4 / 4.** みんなはテレビを見ました · 私はカメラを買いません · ゆうべ何を食べましたか (no
+    topic; "you" supplied ✓) · 先生は電気をつけました ("electricity"; learner noted "light").
+  - **C, EN → JP: 3 / 4.** ✓ 私はゆうべコーヒーを飲みました · 先生はテレビを見ません · みんなはカレーを
+    買いました. ✗ 9 What did you make? → 何をつくりました**？** (か left off, "?" written; を and the verb ✓).
+    を placed right in all 8 uses (B + C).
+  - **D, て-form: 4 / 6.** ✓ あげて · まって · できて · なって. ✗ 分かる → **分かて** (分かって) ·
+    ✗ 見る → **見って** (見て). Drop-る 2 / 3, non-drop 2 / 3: the first night with both kinds sorted
+    mostly right (night 7: all て; night 8: all って).
+  - **D, polite: 2 / 2.** あげました · まちませんでした. Polite forms 8 / 8 over three nights.
+  - **E, mixed review (で and と, no topic): 2 / 4.** ✓ 20 おととい先生と学校へ行きました → "I went with the
+    teacher to school the day before yesterday" · ✓ 21 → みんなとバスでかえります ·
+    ✗ 22 いつバスで来ましたか → "When is the bus coming?" (bus read as the doer again, and past read
+    as present — the same sentence frame as night 8 item 6, いつバスで行きますか) ·
+    ✗ 23 Who did you come here with? → **だれ**ここへ来ましたか (と left out).
+    で: production ✓, meaning ✗ · と: meaning ✓, production ✗. The で misreading has now appeared
+    only after いつ with no topic (night 8 #6, night 9 #22); ✓ in 12-02's morning item (おととい
+    バスで…) and in every sentence with a topic.
+  - **E schedule after tonight:** へ / で ✗ → 12-03 (2 items) · と ✗ → 12-03 (2 items) · の / も due
+    12-03 · これ / それ family → 12-04 · いつ, に, です / じゃありません / か → 12-06 · ここ / そこ → 12-07 ·
+    を: morning items 12-03.
+
+  - **Night 9 morning items (2026-12-03, after the d18 check, cold, handwritten). Time 9:46** (the
+    longest morning set; item 28 was rewritten twice).
+    ✓ 25 みんなはおとといカメラを買いました → "Everyone bought a camera the day before yesterday" ·
+    ✓ 26 What will you drink? → 何を飲みますか (か written; left off on night 9) ·
+    ✓ 27 ある → て-form → **あって** · ✗ 28 (review, の / も) あの人も先生のクラスへ行きます → "That person
+    over there is going to **the teacher of the class**" (target: is also going to the teacher's
+    class — も dropped, の read backwards).
+    **Point (を) 2 / 2 · form 1 / 1 · review (の / も) 0 / 1 · total 3 / 4.**
+    の read backwards for the second time in a morning item (11-30: その人の先生 → "that person … is my
+    teacher"): N1 の N2 is taken as "N1 of N2", keeping the Japanese order; it is N1's N2.
+    E schedule: を ✓ → 12-06 · の / も ✗ → 12-03 night (2 items), with へ / で and と (2 each).
+
+- **Night 10 — 2026-12-03 (Thu): skipped** (learner, reported 12-04). No sheet, so no morning items
+  on 12-04. Nothing is made up (`decisions.md` 2026-11-23, "Not this"; 2026-11-22). The review
+  items due that night slide to the next sheet: の / も, へ / で, と (2 items each); the next new
+  Minna point moves back one night. First skipped night since the trial began (9 sheets in 10
+  possible nights, 11-23 → 12-03, rest day excluded).
+
+- **Night 11 — 2026-12-04 (Fri): skipped** (learner, said the same evening; next sheet Sun 12-06).
+  Two nights skipped in a row (12-03, 12-04); week 3 has 4 sheets of 6 nights. Nothing made up.
+  Due in block E on 12-06 with everything that slid: の / も, へ / で, と (2 items each) · これ / それ
+  family (due 12-04) · いつ, に, です / じゃありません / か, を (due 12-06) → about 11 review items.
+
 ## Ordered sets (paper trial, `decisions.md` 2026-11-29)
 <!-- One cue, write the whole set in order: kanji + reading in kana. A line is right only when both
      are right; the set is right for the day only when every line is. Done = right on 3 separate days. -->
@@ -882,6 +1209,51 @@ a doctrine test, the conflict gets surfaced, not ignored.
   - Against `research/11` finding 3's prediction (last errors are swaps): after one day the
     remaining errors are 2–3 blanks and 1 form error, no swaps. Too early to read.
   - Next: try 1 again (in order) on 12-01.
+- **Set 1 · days of the week — practice 3 (try 1, in order) — 2026-12-01 (day 16), after the check
+  and morning items, before the drill. Time 5:19.** Self-graded in red **8 / 8**, model-checked
+  (agrees).
+  - **Lines right (kanji + reading): 8 / 8** (0 → 5 → 8 over three days). All eight **right**;
+    swaps 0 · blanks 0 · form errors 0. すいようび, どようび and なんようび (yesterday's three misses) ✓.
+  - The learner added the meaning of each day part unasked: moon · fire · water · tree ·
+    gold / money · earth · sun / day (all ✓).
+  - **Try 1 passed.** Next: try 2 on 12-02, cues out of order (`decisions.md`, Trial rulings 2).
+  - Against `research/11` finding 3 (last errors are swaps): the last errors were 2 blanks and 1
+    form error (practice 2); no swap after practice 1. Not what was predicted, n = 1 set.
+- **Set 1 · days of the week — practice 4 (try 2, cues out of order) — 2026-12-02 (day 17), after
+  the check and morning items, before the drill. Time 5:01.** Cue order: Thu · what day · Sun · Tue ·
+  Sat · Mon · Fri · Wed. Self-graded in red 8 / 8, model-checked (agrees).
+  - **Lines right (kanji + reading): 8 / 8.** Swaps 0 · blanks 0 · form errors 0. First out-of-order
+    try: no day part landed on the wrong day.
+  - **Try 2 passed** (try 1 on 12-01). Next: try 3 on 12-03, a new shuffled order. If right, set 1
+    is done (three separate days) and its two-week cold test falls on or after 2026-12-17.
+- **Set 1 · days of the week — practice 5 (try 3, cues out of order) — 2026-12-03 (day 18), after
+  the check and morning items, before the drill. Time 4:40 — computed, not lapped:** the stopwatch
+  ran 28:25 across check + morning + set; 28:25 − 13:59 − 9:46 = 4:40 (includes any pause between
+  parts). Cue order: Sat · Wed · what day · Mon · Fri · Sun · Thu · Tue. Self-graded in red 8 / 8.
+  - **Lines right: 8 / 8 (learner's grade, 1 slip).** Seven lines right in kanji and reading.
+    Line 3 written **何ようび** · なんようび — 曜日 in kana where the kanji word 何曜日 was asked (written in
+    full on 12-01 and 12-02; 曜日 right on the other seven lines today). Learner: a slip, counted
+    **[slip]**. Model: agrees it reads as crossed columns; as written the line lacks the kanji word.
+    Swaps 0 · blanks 0.
+  - **Try 3 passed → SET 1 DONE, 2026-12-03** (learner: "This set is finished"). Right on three
+    separate days: 12-01 in order · 12-02 and 12-03 out of order. Five practices, 11-29 → 12-03:
+    0 → 5 → 8 → 8 → 8 of 8; times 3:33 · 5:20 · 5:19 · 5:01 · 4:40. No bounce back to try 1.
+  - Cold test on 2026-12-17: **withdrawn the same day** (learner: the two-week cold test goes to a
+    harder set, to be chosen later; `decisions.md`, Trial rulings 3, amendment).
+- **Set 2 · numbers 0–10 — practice 1 = baseline (try 1, in order) — 2026-12-04 (day 19), after
+  the check, before the drill. Time 2:49.** Cue: zero to ten in order, kanji (zero in katakana) with
+  the reading; either reading accepted where there are two. Paper, photo, model-scored.
+  Nine of the eleven were drill words, parked from the drill since 2026-11-30 (last written
+  11-29 / 11-30); 七 and 九 were never shown.
+  - **Lines right (kanji + reading): 8 / 11.** ゼロ · 二 に · 三 さん · 四 よん · 五 ご · 六 ろく ·
+    八 はち · 十 じゅう **right**. **一: kanji ✓, reading written いちい** (いち) — learner: wrong spelling, marked
+    wrong → **form error** (the same extra い after ち as 八 → はちい on 12-03). **七: kanji blank ("?"), reading なな
+    ✓** · **九: kanji blank ("?"), reading きゅう ✓** → 2 blanks (kanji only).
+  - Kanji 9 / 11 · reading 10 / 11. Swaps 0 · blanks 2 · form errors 1.
+  - **What parking cost (decision's ruling 3):** the nine parked words, 4–5 days after their last
+    write: kanji 9 / 9, reading 8 / 9 (いちい). No loss measured on the kanji.
+  - なな and きゅう were produced though 七 and 九 were never in the drill: the spoken numbers were
+    already known; only the two kanji are new.
 
 
 ## Week 1 review — 2026-11-15 → 11-22

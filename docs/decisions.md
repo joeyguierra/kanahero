@@ -112,6 +112,13 @@ Rules: optional, unscored, no app, no drill list, no check, no flashcards. If do
 incomprehensible (`research/00-survey.md` #8–9 put listening/extensive input later). Kept for
 ear and motivation; never becomes a requirement.
 
+**Saturday play = a game (learner, 2026-12-03).** Mode: Japanese audio with English subtitles,
+slow or low-mental-load games; "the goal is just for extra exposure anyway." Basis:
+`research/12-saturday-play-input.md` (subtitled audio has some evidence; playing costs recall
+against watching; reading mostly-unknown text has none). Same rules as above: optional,
+unscored, one log line (game, minutes). No daily-quest or login-reward games (treadmill guard).
+The manga highlighting idea (2026-11-30) is tabled, not rejected. Game not yet chosen.
+
 **Reverses if.** First checks of words introduced before a rest day keep scoring well below
 the 1-day ones over ~4 weeks. Then the rest day moves, or the day before it takes no new
 words (would need an app change: spec first).
@@ -558,6 +565,33 @@ set time climbing while its scores stay flat.
 - **Falsified by.** The tripwire firing (the fallback costs days without fixing access) · the
   two-week cold test under ~80% · set time climbing while scores stay flat (baseline 3:33).
 
+**Trial rulings 3 (learner, 2026-12-03, the day set 1 was finished).**
+- **Set 1 (days of the week) done 2026-12-03** after five practices (`results.md` → Ordered sets).
+- **The next set starts the next study day** (set 2, numbers 0–10, Fri 2026-12-04). Its first
+  practice is its baseline, and for the parked number words also the measure of what the gap in
+  writing cost ("Closed-set words are parked", ruling 3).
+- **Set 1 gets no return run before its cold test on 2026-12-17.** The cold test comes first and
+  stays cold; the return ladder for set 1 starts from that result. Gaps still not chosen.
+  Reason (agent's, accepted): returns on a 3 · 7 · 14 ladder would land on 12-06 and 12-10 and
+  the 12-17 test would no longer test whether "right on three separate days" is enough.
+- **Contamination to log, not to police:** any weekday written or studied between 12-03 and 12-17
+  outside the test (e.g. the day written in kanji as a page heading, as on 12-03) goes in
+  `results.md` next to the cold-test result.
+- Whether later sets also wait for a cold test or go straight to the ladder: decide on the
+  12-17 result.
+
+**Amended 2026-12-03, later the same day (learner).** The two-week cold test moves to **a harder
+set, to be chosen later**. Learner: "fairly confident I'll get a perfect score on days of the week
+on 12-17", and the same for set 2 (numbers). So: **no cold test for set 1 on 12-17**; the bullet
+above on set 1 waiting for it and the "decide on the 12-17 result" line no longer hold.
+- **Not ruled (to be discussed with the harder set):** which set carries the cold test · what a
+  finished set does meanwhile (return ladder, gaps unchosen, or nothing) · so set 1 has no
+  scheduled return at present.
+- Agent's note, recorded once: the confidence is itself a prediction a five-minute test would
+  check, and "Falsified by: a cold test of the set two weeks after it is finished under ~80%" now
+  has no date attached. Not pressed; the learner's call.
+
+
 ## 2026-11-29 · Closed-set words are parked in the drill (numbers, demonstratives) — built 2026-11-30, not shipped
 
 *Drafted by the agent from the learner's rulings of 2026-11-29; the rulings are his, the wording
@@ -643,3 +677,42 @@ Going back is taking the mark off; a word returns with the state it had.
 - どう: Minna teaches it as "how", not with the demonstrative table. Left in the queue. The
   matching words past 210 (こう, そう) are at the top of the candidate list.
 - When relative time leaves: with set 9, or earlier if set 9 moves up.
+
+## 2026-12-04 · Data off the phone comes first (Supabase) — ruled, not specified
+
+*Drafted by the agent from the learner's ruling of 2026-12-04 (evening); the ruling is his, the
+wording and the flags are the agent's. No spec yet.*
+
+**What happened.** The phone ran out of storage. The ledger export could not be saved; after space
+was freed the export held `"rows": []` and the app's Today screen showed a fresh start. Ledger
+**and** schedule state are gone from the phone (`results.md` → Log, day 19). Second loss: history
+before 11-29 went the same way. Likely cause, not verified: the browser cleared the site's storage
+under storage pressure.
+
+**Ruling (learner).**
+- **A database off the phone is the first priority, ahead of every other feature.** Supabase.
+  Migration is **mandatory on Sun 2026-12-06**; other features are tabled.
+- Week 4 runs like week 3 (check · set · drill · night sheet), plus the database.
+- The heavy Sunday night sheet stays as it falls.
+
+**Agent's flags, to settle in the spec (this entry does not settle them).**
+1. **Standing constraints are amended by this, and the amendment must be written:** "$0 runtime,
+   no server", "offline-first for the writing drill, always", "the bank and receipts are local by
+   default; any sync is opt-in and named" (project instructions; `BRIEF-study-time-dashboard.md`
+   §8; `backlog.md`, piece 3). Needed in the spec: the cost line · who can read the data · what the
+   drill does with no network (it must still run) · which side wins on conflict.
+2. **A database does not bring the lost state back.** The drill cannot run correctly until the
+   schedule is rebuilt. That needs an **import / replay of the ledger** (`backlog.md`, piece 1)
+   whatever the store is. Sources: an export from 11-27 or 11-28 if one still exists (days 1–13) ·
+   the 11-29 export (day 14) · the 12-03 export (days 15–18). Days 14–18 are saved in
+   `1-kanahero/ledger-backups/` (outside the git repo, so nothing is pushed). Without a day 1–13
+   export the state for the first 99 words has to be rebuilt from `results.md`, which holds
+   first-try results per day but not every item row.
+3. **Cheap guard, independent of Supabase:** ask the browser to keep the storage
+   (`navigator.storage.persist()`), and never offer an export that silently writes zero rows.
+4. **Do not drill on the fresh-start state.** It would deal word 1 as new and write a second,
+   false history.
+
+**Falsified by.** After the restore, Today's due count and the drill column on `/time` disagreeing
+with `results.md` for any restored day.
+
