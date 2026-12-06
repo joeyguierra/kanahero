@@ -716,3 +716,65 @@ under storage pressure.
 **Falsified by.** After the restore, Today's due count and the drill column on `/time` disagreeing
 with `results.md` for any restored day.
 
+
+## 2026-12-05 · Data migration — rulings, phases, and what is still open
+
+*Drafted by the agent from the learner's rulings of 2026-12-05/06 (chat). Rulings are his; the
+phase plan and the flags are the agent's. Continues the 2026-12-04 entry. Working bridge for the
+build: `HANDOFF-migration.md`.*
+
+**Facts settled.**
+- All ledger data for days 1–18 exists: 16 exports, 642 unique rows, no gaps (11-21 missed,
+  11-28 rest), no conflicting rows. Saved in `1-kanahero/ledger-backups/` (outside git).
+- **Day 19 (12-04) was drilled and is lost.** No rows are invented for it (truth law). After the
+  restore its due words are dealt again and its new words come back as new.
+- The learner drills from the **installed Home Screen app**, not a Safari tab.
+- The schedule is a pure replay of the item rows (`spec/SPEC-restore.md` §2.1), so the ledger is
+  the one record; the schedule blob is a cache.
+
+**Ruled (learner).**
+1. **Supabase auth ships with this migration.**
+2. **The cloud database is a premium feature once the app is public.** Without it the app is
+   offline-only on local storage, with clear terms and a UI message so a user whose storage is
+   cleared is not surprised.
+3. **Accounts for other users are out of scope; the build is ready for them.** One account now:
+   the learner.
+4. **Sign up / sign in opens an "enter email, request access" screen.**
+
+**Phases (agent's plan, accepted as the working order).**
+- **Phase 1 — restore and drill.** Import a ledger file on `/time`, rebuild the schedule,
+  `persist()`, no empty export. **Built 2026-12-06, not yet deployed** (`spec/SPEC-restore.md`).
+- **Phase 2 — decide and spec, no code.** This entry's open items → amendments below →
+  `spec/SPEC-cloud-ledger.md`.
+- **Phase 3 — cloud backup, learner only.** Supabase table, row ids, RLS, email-code sign-in,
+  sign-ups off, push after a session and on open, restore from cloud through Phase 1's replay.
+- **Phase 4 — public-readiness**, only after Phase 2 settles it: request-access screen, storage
+  terms and message, `lib/tier.ts` gating.
+
+**Agent's flags (open; Phase 2 settles them, this entry does not).**
+1. **Rulings 2 and 4 contradict two standing rules**, which need an explicit amendment, not a
+   spec line: "No pro, premium, locks, or teased features in the UI. Absent features are absent"
+   (project instructions) and the funnel law ("the free tier is the whole promised thing; no paid
+   layer until the channel's trigger fires", trigger count 0). A sign-in button on the public site
+   that leads to "request access" is a teased feature the day it ships.
+2. **Agent's recommended split: premium is sync, not loss protection.** Free = this device +
+   `persist()` + backup file export/import (built in Phase 1, $0) + a factual warning. Premium =
+   automatic cloud backup and more than one device. A paywall on the only defence against a wipe
+   turns the warning into the guilt lever the Joker rules ban.
+3. **Warning copy is information, not fear.** Draft: "Progress is saved on this device. Browsers
+   can clear it. Export a backup, or sign in to keep it in the cloud." Joker rules if he says it.
+4. **Request access stores emails** → `access_requests` table, insert-only for anyone, no read;
+   one line on the screen saying what happens to the email. (Alternative: mailto, nothing stored.)
+5. **Cost line.** Free plan now ($0; pauses after a week with no activity; no backups — the phone
+   and export files stay the copies). Pro ($25/month) when a paid tier exists.
+6. **Standing constraints still to amend in writing:** "$0 runtime, no server", "local by
+   default; sync opt-in and named". Offline-first for the drill is kept: the drill never waits on
+   the network.
+
+**Open question to the learner (Phase 2, first):** until a paid tier exists, does the public site
+show the sign-in / request-access button (amends "absent is absent"), or does it appear only for
+the learner (e.g. a URL only he knows)?
+
+**Falsified by.** Phase 1: Today after restore ≠ `40 due · 0 new` on 12-06, or `/time` disagreeing
+with `results.md` for days 1–18. Phase 3: a clean browser, signed in and restored, disagreeing
+with the phone on any day.

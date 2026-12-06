@@ -294,7 +294,7 @@ await page.fill("[data-testid=in-check]", "900");
 await page.click("[data-testid=save]");
 await page.waitForFunction((d) => document.querySelector(`[data-testid=pre-${d}]`)?.textContent.includes("9.0"), today);
 await page.click(`[data-testid=night-${today}]`);
-await page.click("text=clear");
+await page.click("[data-testid=clear]");
 await page.waitForFunction((d) => document.querySelector(`[data-testid=pre-${d}]`)?.textContent.includes("—"), today);
 // check, set, the correction, then clear's two rows (check and set back to untimed)
 assert.equal((await ledger(page)).filter((r) => r.type === "time").length, 5);
@@ -314,6 +314,38 @@ await page.click("text=← kanahero");
 await page.waitForSelector(".v7Counts");
 await context.setOffline(false);
 assert.deepEqual(errors, []);
+
+// restore (SPEC-restore §4): an empty device refuses to export, takes a file,
+// rebuilds the schedule, and a second import of the same file adds nothing
+{
+  const ctx = await browser.newContext();
+  const p = await ctx.newPage();
+  await p.goto(`${BASE}/time`);
+  await p.waitForSelector("[data-testid=storage]");
+  await p.click("text=export ledger");
+  await p.waitForFunction(() => document.querySelector("[data-testid=import-note]")?.textContent.includes("Nothing to export"));
+  const rows = [
+    { type: "item", day: "2026-01-01", ts: 10, word: "する", trial: true, ok: true, ms: 1000 },
+    { type: "item", day: "2026-01-01", ts: 20, word: "何", trial: true, ok: false, ms: 1000 },
+    { type: "item", day: "2026-01-01", ts: 30, word: "何", trial: false, ok: true, ms: 1000 },
+    { type: "session", day: "2026-01-01", startTs: 5, endTs: 30, due: 0, fresh: 2, done: 3, missed: 1 },
+  ];
+  const upload = { name: "kanahero-ledger-2026-01-01.json", mimeType: "application/json", buffer: Buffer.from(JSON.stringify({ exported: "2026-01-01", rows })) };
+  await p.setInputFiles("[data-testid=import-file]", upload);
+  await p.waitForFunction(() => document.querySelector("[data-testid=import-note]")?.textContent.includes("Schedule rebuilt"));
+  assert.match(await p.innerText("[data-testid=import-note]"), /4 rows added, 0 already here/);
+  assert.equal((await ledger(p)).length, 4);
+  const v7 = await p.evaluate(() => JSON.parse(localStorage.getItem("kanahero:v7")));
+  assert.deepEqual(Object.keys(v7.items).sort(), ["する", "何"].sort());
+  assert.equal(v7.items["する"].due, "2026-01-02");
+  await p.setInputFiles("[data-testid=import-file]", upload);
+  await p.waitForFunction(() => document.querySelector("[data-testid=import-note]")?.textContent.includes("0 rows added, 4 already here"));
+  assert.equal((await ledger(p)).length, 4);
+  await p.setInputFiles("[data-testid=import-file]", { ...upload, buffer: Buffer.from("{") });
+  await p.waitForFunction(() => document.querySelector("[data-testid=import-note]")?.textContent.includes("not imported"));
+  assert.equal((await ledger(p)).length, 4);
+  await ctx.close();
+}
 
 await browser.close();
 kill();

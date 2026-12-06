@@ -336,7 +336,7 @@ a doctrine test, the conflict gets surfaced, not ignored.
   `"rows": []`** — no items, no session, no time rows, and none of the 11-30 → 12-03 history that
   the 12-03 export carried. Whether a drill was done, and whether the schedule state survived, is
   not known at this entry. **Learner, 23:30: Today shows a fresh start — the schedule state is
-  gone too.** Cause as he saw it: phone storage full, export failed, then exported empty once space
+  gone too.** **Learner, 12-05: he did drill on 12-04; those rows are lost and are not rebuilt (no record exists).** Restore from 16 exports: 642 rows, days 1–18 complete (`spec/SPEC-restore.md`). Cause as he saw it: phone storage full, export failed, then exported empty once space
   was freed (`decisions.md` 2026-12-04). Second loss of ledger history (first seen 11-29; `backlog.md`, short
   exports). The 12-03 export file is the only copy of 11-30 → 12-03.
 

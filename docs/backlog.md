@@ -397,6 +397,10 @@ words close, the rest wait.
 
 ## 2026-11-30 · Time history on /time, and a database for the record
 
+> **Status 2026-12-06:** piece 1 (import) is **built** (`spec/SPEC-restore.md`). Piece 3 is now
+> Phases 2–4 of the migration (`decisions.md` 2026-12-05, `HANDOFF-migration.md`). Piece 2 (range
+> control) is untouched. The cause of the short exports is still unknown; see the handoff §5.
+
 **Asked for (learner, 2026-11-30):** a view on `/time` for times beyond the current week; and,
 from the same case, "a good case to start implementing database". Logged, not specced. What kind
 of database was not said.

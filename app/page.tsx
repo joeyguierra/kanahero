@@ -108,6 +108,11 @@ export default function App() {
     };
   }, []);
 
+  // ask the browser to keep this site's storage (SPEC-restore §2.4); it may say no
+  useEffect(() => {
+    void navigator.storage?.persist?.().catch(() => {});
+  }, []);
+
   // the app can sit open across midnight; the day follows the wall clock
   // whenever it comes back to the front
   useEffect(() => {
@@ -187,7 +192,11 @@ export default function App() {
       day={today}
       view={todayView(state, deck, today)}
       onDeal={deal}
-      onExport={() => void exportLedger(today)}
+      onExport={() =>
+        void exportLedger(today).then((n) => {
+          if (n === 0) window.alert("Nothing to export: this device holds no ledger rows.");
+        })
+      }
       onCredits={() => setPhase("credits")}
       onMenu={() => setPhase("menu")}
     />

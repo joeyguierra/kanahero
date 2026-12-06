@@ -552,3 +552,13 @@
     animation-timing-function: steps(1, end);
   }
 }
+
+/* restore (SPEC-restore §2.3): plain status lines under the foot */
+.note {
+  margin: 0 auto 8px;
+  max-width: 34em;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-align: center;
+  opacity: 0.72;
+}

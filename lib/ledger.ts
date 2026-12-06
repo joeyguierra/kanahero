@@ -75,9 +75,21 @@ export async function allRows(): Promise<LedgerRow[]> {
   return db.tx<LedgerRow[]>("readonly", (s) => s.getAll());
 }
 
-/** Download every row as `kanahero-ledger-<day>.json`. */
-export async function exportLedger(day: string): Promise<void> {
+/** Add rows in one transaction: all of them or none (SPEC-restore §2.2). */
+export async function addRows(rows: LedgerRow[]): Promise<void> {
+  if (rows.length === 0) return;
+  await db.tx("readwrite", (s) => {
+    for (const r of rows) s.add(r);
+    return s.count();
+  });
+}
+
+/** Download every row as `kanahero-ledger-<day>.json`. An empty ledger is never
+    exported: it returns 0 and downloads nothing, and the caller says so
+    (SPEC-restore §2.4). Returns how many rows were written. */
+export async function exportLedger(day: string): Promise<number> {
   const rows = await allRows();
+  if (rows.length === 0) return 0;
   const blob = new Blob([JSON.stringify({ exported: day, rows }, null, 2)], {
     type: "application/json",
   });
@@ -87,4 +99,5 @@ export async function exportLedger(day: string): Promise<void> {
   a.download = `kanahero-ledger-${day}.json`;
   a.click();
   URL.revokeObjectURL(url);
+  return rows.length;
 }

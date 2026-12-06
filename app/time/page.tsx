@@ -12,7 +12,9 @@
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { dayLabel } from "@/lib/days";
-import { allRows, exportLedger, writeRow, type LedgerRow } from "@/lib/ledger";
+import { addRows, allRows, exportLedger, writeRow, type LedgerRow } from "@/lib/ledger";
+import { aheadOfLedger, newRows, parseExport, replayState } from "@/lib/restore";
+import { getState, setState } from "@/lib/store";
 import { addDays, localDay } from "@/lib/schedule";
 import { aggregate, fmt, parseMSS, PARTS, toMSS, typeMSS, type Cell, type DayTime, type Part } from "@/lib/time";
 import { LINES, type JokerState } from "./lines";
@@ -255,6 +257,7 @@ function Sheet({
         <button
           type="button"
           className={`${s.mono} ${s.clear}`}
+          data-testid="clear"
           onClick={() =>
             void write({
               check: { text: "", none: false },
@@ -284,6 +287,35 @@ export default function TimePage() {
   // the day and the ledger are the device's: neither exists at build time.
   // `reads` goes up after a save, and the ledger is read again.
   const [reads, setReads] = useState(0);
+
+  // restore (SPEC-restore §2.3): one file at a time, rows added, never removed
+  const fileRef = useRef<HTMLInputElement>(null);
+  const [note, setNote] = useState<string | null>(null);
+  const [kept, setKept] = useState<boolean | null>(null);
+  useEffect(() => {
+    void navigator.storage?.persisted?.().then(setKept, () => setKept(null));
+  }, [reads]);
+
+  async function importFile(file: File) {
+    try {
+      const incoming = parseExport(await file.text());
+      const have = await allRows();
+      const add = newRows(have, incoming);
+      await addRows(add);
+      const rebuilt = replayState([...have, ...add]);
+      const ahead = aheadOfLedger(getState(), rebuilt);
+      const head = `${file.name}: ${add.length} rows added, ${incoming.length - add.length} already here`;
+      if (ahead.length > 0) {
+        setNote(`${head}. Schedule NOT rebuilt: it has grades the ledger lacks (${ahead.slice(0, 3).join(" ")}). Import the missing file.`);
+      } else {
+        setState(rebuilt);
+        setNote(`${head}. Schedule rebuilt: ${Object.keys(rebuilt.items).length} words.`);
+      }
+    } catch (e) {
+      setNote(`${file.name}: not imported. ${e instanceof Error ? e.message : ""}`);
+    }
+    setReads((n) => n + 1);
+  }
   useEffect(() => {
     const show = (next: LedgerRow[]) => {
       setRows(next);
@@ -439,10 +471,38 @@ export default function TimePage() {
 
       <div className={s.foot}>
         <Link href="/">← kanahero</Link>
-        <button type="button" onClick={() => void exportLedger(today)}>
+        <button
+          type="button"
+          onClick={() =>
+            void exportLedger(today).then((n) => setNote(n === 0 ? "Nothing to export: this device holds no ledger rows." : null))
+          }
+        >
           export ledger
         </button>
+        <button type="button" data-testid="import" onClick={() => fileRef.current?.click()}>
+          import ledger
+        </button>
+        <input
+          ref={fileRef}
+          type="file"
+          accept="application/json,.json"
+          hidden
+          data-testid="import-file"
+          onChange={(e) => {
+            const f = e.target.files?.[0];
+            e.target.value = "";
+            if (f) void importFile(f);
+          }}
+        />
       </div>
+      {note && (
+        <p className={s.note} data-testid="import-note">
+          {note}
+        </p>
+      )}
+      <p className={s.note} data-testid="storage">
+        {kept === null ? "storage: unknown" : kept ? "storage: kept by the browser" : "storage: the browser may clear it"}
+      </p>
 
       {sheet && (
         <Sheet
